@@ -1,5 +1,5 @@
-import json, re, sys
-R = json.load(open('/home/claude/lubdub_src/raw/lubdub_raw1.json'))
+import json, os, re, sys
+R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'raw', 'lubdub_raw1.json')))
 LAB = {v['label']: v for v in R.values()}
 
 QRE = re.compile(r'^\s*(?:ข้อ\s*)?(\d{1,3})\s*[\.\)]\s*(.*)$', re.S)

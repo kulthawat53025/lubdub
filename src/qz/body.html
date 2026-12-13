@@ -1,0 +1,828 @@
+
+<header class="top wrap"><div class="mebadge" id="mebadge" hidden></div>
+  <div class="eyebrow" id="eyebrow">LubDub · RA61 ปี 2 เทอม 2</div>
+  <h1 id="h1t">คลังข้อสอบเก่า</h1>
+  <div class="blks" id="blks" role="tablist" aria-label="เลือกวิชา"></div>
+  <div class="xpbar" id="xpbar">
+    <div class="xp-lv"><span class="xp-ic" id="xpIc"></span><span class="xp-pill">Lv <b id="xpLv">0</b></span></div>
+    <div class="xp-mid"><div class="xp-title"><b id="xpName">–</b> <span id="xpPts"></span><button type="button" class="snd" id="snd" aria-label="เปิดปิดเสียง">🔊</button></div><div class="xp-track"><i id="xpFill"></i></div><div class="xp-sub" id="xpSub"></div></div>
+    <div class="xp-acts"><a class="btn xp-btn" href="#home">หน้าแรก</a><button type="button" class="btn xp-btn" id="retryAll">ทำข้อที่เคยผิดใหม่</button><a class="btn xp-btn bm-top" href="#bm">🔖 ข้อที่บันทึก <b id="bmN"></b></a><a class="btn xp-btn" href="#badges">เหรียญ 🏅</a><a class="btn xp-btn" href="#ack">เครดิต ♥</a></div>
+  </div>
+  <p class="lede" id="lede2"></p>
+
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="sets" id="sets" role="toolbar" aria-label="เลือกชุดข้อสอบ"></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="โหมด">
+        <button type="button" id="mPractice" aria-pressed="true">ฝึกทำ</button>
+        <button type="button" id="mKey" aria-pressed="false">เปิดเฉลยทั้งหมด</button>
+      </div>
+      <div class="seg" role="group" aria-label="กรองข้อ">
+        <button type="button" id="fAll" aria-pressed="true">ทุกข้อ</button>
+        <button type="button" id="fTodo" aria-pressed="false">ยังไม่ทำ</button>
+        <button type="button" id="fWrong" aria-pressed="false">ข้อที่เคยผิด</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="ค้นหาในวิชานี้" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="sethead">
+    <h2 id="title">–</h2>
+    <div class="tools">
+      <span class="score" id="score"></span><span class="syncpill" id="syncpill" role="status" aria-live="polite"></span>
+      <button type="button" class="btn" id="shuffle">สุ่มลำดับ</button>
+      <button type="button" class="btn" id="reset">ล้างคำตอบชุดนี้</button>
+    </div>
+  </div>
+  <div class="scard" id="scard" hidden>
+    <div class="sc-pct"><b id="scPct">–</b><span>คะแนน</span></div>
+    <div class="sc-mid"><div class="sc-line" id="scLine"></div><div class="sc-bar"><i id="scOk"></i><i id="scBad"></i></div><div class="sc-sub" id="scSub"></div></div>
+    <div class="sc-btns"><button type="button" class="btn sc-redo" id="retrySet">ทำข้อที่เคยผิดใหม่</button><button type="button" class="btn sc-redo" id="redo">ทำซ้ำชุดนี้</button></div>
+  </div>
+  <div id="note"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<footer class="wrap">
+  ข้อสอบและเฉลยรวบรวมจากเอกสารของรุ่นพี่ RA56–RA60 ตามต้นฉบับ · ข้อที่ไม่มีเฉลยในต้นฉบับ ผู้ทำเว็บเฉลยเองและติดป้าย “เฉลยโดยผู้ทำเว็บ ยังไม่ยืนยัน” · แตะรูปเพื่อขยาย
+</footer>
+
+<script>
+__DATA__
+</script>
+<script>
+(function(){
+const DOC="#";
+const ORDER=DATA.map(s=>s.id);
+const BLOCKS=[["cvs","CVS","RAID209 Cardiovascular System",[2027,3,1],"1 มี.ค. 2570"],["renal","Renal","RAID211 Renal System",[2027,3,5],"5 มี.ค. 2570"],["neuro2","Neuro II","RAID215 Nervous System II · รุ่นพี่ใช้รหัส RAID309",[2027,4,30],"30 เม.ย. 2570"],["respi","Respi","RAID216 Respiratory System · รุ่นพี่ใช้รหัส RAID210",[2027,5,5],"5 พ.ค. 2570"]];
+const BLK=k=>BLOCKS.find(b=>b[0]===k)||BLOCKS[0];
+const SETS={};DATA.forEach(s=>SETS[s.id]=s);
+const sets=ORDER.filter(id=>SETS[id]).map(id=>SETS[id]);
+const hasBlk=k=>DATA.some(s=>s.blk===k);
+let ERA=(BLOCKS.find(b=>hasBlk(b[0]))||BLOCKS[0])[0];try{const b=localStorage.getItem("lubdub-blk");if(b&&hasBlk(b))ERA=b}catch(e){}
+const inEra=s=>s.blk===ERA;
+window.BANK={get blk(){return ERA},BLOCKS,get sets(){return sets},get SETS(){return SETS},inEra:x=>inEra(x),startRetry:(l,t)=>startRetry(l,t),xpCalc:()=>xpCalc(),xpLevel:()=>xpLevel(),get LV(){return LV},get TEAM(){return TEAM},face:m=>face(m),get PROF(){return PROF},profGet:o=>profGet(o),profSave:v=>profSave(v),render:k=>render(k),bkPanel:()=>bkPanel(),answered:sid=>store[sid]||{}};
+const LET="ABCDEFGHIJ";
+const KEY="lubdub-sum1-v1",KEY2="lubdub-sum1-v2";
+/* ---- Progress persistence (v2) ----
+   PS[sid] = {r: resetTime, a: {qid: [value, time, optionText]}}
+   qid = hash of the question stem (stable across rebuilds); optionText lets answers survive option reshuffles.
+   Saved to this browser AND to the per-user private cloud store (db: data/users/<id>/s_<sid>). */
+function h32(x){let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+const QIX={};
+function qix(s){if(QIX[s.id])return QIX[s.id];const byN={},byQ={},seen={};
+  (s.qs||[]).forEach(q=>{const base=(s.k==="mcq"&&typeof q[1]==="string"&&q[1].trim())?"h"+h32(q[1].trim()):"n"+q[0];
+    let k=base;if(seen[base]){k=base+"_"+seen[base];seen[base]++}else seen[base]=1;byN[q[0]]=k;byQ[k]=q});
+  return QIX[s.id]={byN,byQ}}
+let PS={};
+try{PS=JSON.parse(localStorage.getItem(KEY2)||"null")||null}catch(e){PS=null}
+if(!PS||typeof PS!=="object")PS={};{let old={};try{old=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+  Object.keys(old).forEach(sid=>{const s=SETS[sid];if(!s||!old[sid]||PS[sid])return;const ix=qix(s),a={};
+    Object.keys(old[sid]).forEach(n=>{const k=ix.byN[n];if(!k)return;const v=old[sid][n];const q=ix.byQ[k];
+      const t=(s.k==="mcq"&&typeof v==="string"&&v.length===1&&q[2]&&q[2][LET.indexOf(v)])||"";a[k]=[v,1,t]});
+    PS[sid]={r:0,a}})}
+function valOf(s,q,e){const v=e[0];if(s.k==="mcq"&&e[2]&&q[2]&&q[2].length){const i=q[2].indexOf(e[2]);if(i>=0)return LET[i]}return v}
+function toStore(sid){const s=SETS[sid];if(!s)return;const ix=qix(s),o={},P=PS[sid];
+  if(P&&P.a)Object.keys(P.a).forEach(k=>{const q=ix.byQ[k];if(q&&P.a[k][0]!=null)o[q[0]]=valOf(s,q,P.a[k])});store[sid]=o}
+let store={};Object.keys(PS).forEach(toStore);setTimeout(()=>{try{bmCount()}catch(e){}},0);try{ewSeed()}catch(e){}setTimeout(()=>{mirrorLoad().catch(()=>{})},0);
+const dirty=new Set();
+function save(){const now=Date.now();
+  Object.keys(PS).forEach(sid=>{if(!(sid in store)&&PS[sid]&&Object.keys(PS[sid].a||{}).length){{const o={r:now,a:{}};if(PS[sid].w)o.w=PS[sid].w;if(PS[sid].b)o.b=PS[sid].b;PS[sid]=o}dirty.add(sid)}});
+  Object.keys(store).forEach(sid=>{const s=SETS[sid];if(!s)return;const ix=qix(s),P=PS[sid]||(PS[sid]={r:0,a:{}});
+    Object.keys(store[sid]).forEach(n=>{const k=ix.byN[n];if(!k)return;const v=store[sid][n];const e=P.a[k];const q=ix.byQ[k];
+      if(v==null)return;
+      if(e&&valOf(s,q,e)===v)return;
+      const t=(s.k==="mcq"&&typeof v==="string"&&v.length===1&&q[2]&&q[2][LET.indexOf(v)])||"";P.a[k]=[v,now,t];dirty.add(sid)});
+    Object.keys(P.a).forEach(k=>{const q=ix.byQ[k],e=P.a[k];if(q&&e&&e[0]!=null&&store[sid][q[0]]==null){P.a[k]=[null,now,""];dirty.add(sid)}})});
+  try{localStorage.setItem(KEY2,JSON.stringify(PS))}catch(e){}mirrorSave();
+  if(dirty.size)cloud.schedule();if(typeof checkBadges==="function"){checkBadges();petInit.upd&&petInit.upd()}}
+function mergeSet(A,B){A=A||{r:0,a:{}};B=B||{r:0,a:{}};const r=Math.max(A.r||0,B.r||0),a={};
+  [A.a||{},B.a||{}].forEach(m=>Object.keys(m).forEach(k=>{const e=m[k];if(!Array.isArray(e)||!(e[1]>r))return;if(!a[k]||e[1]>a[k][1])a[k]=e}));
+  const w={};[A.w||{},B.w||{}].forEach(m=>Object.keys(m).forEach(k=>{const e=m[k];if(!Array.isArray(e))return;if(!w[k]||(e[1]||0)>(w[k][1]||0))w[k]=e}));
+  const b={};[A.b||{},B.b||{}].forEach(m=>Object.keys(m).forEach(k=>{const e=m[k];if(!Array.isArray(e))return;if(!b[k]||(e[1]||0)>(b[k][1]||0))b[k]=e}));
+  const o={r,a};if(Object.keys(w).length)o.w=w;if(Object.keys(b).length)o.b=b;return o}
+const cloud={db:null,coll:null,state:"local",inflight:{},again:{},timer:null,
+  pill(txt,cls){const p=document.getElementById("syncpill");if(p){p.textContent=txt;p.className="syncpill "+(cls||"")}},
+  async init(){this.pill("กำลังเชื่อมที่เก็บคลาวด์…","wait");
+    let to=setTimeout(()=>{if(this.state==="local")this.pill("บันทึกในเครื่องนี้ (คลาวด์ยังไม่ตอบ)","warn")},10000);
+    try{const C=window.claude;if(!C||!C.use)throw 0;
+      const [user,db]=await Promise.all([C.use("user"),C.use("db")]);PROF.user=user;try{PROF.owner=user?await user.isOwner():false;const me=user?await user.me():null;PROF.claudeName=(me&&me.name)||""}catch(e){}PROF.ready=true;meBadge();
+      const uid=user?await user.id():null;if(!db||!uid){this.why=!user?"signedout":"nodb";throw 0}
+      try{const cw=await user.can("data.write");if(cw===false){this.why="viewer";throw 0}}catch(e){if(this.why)throw e}
+      this.db=db;this.coll=db.collection("data/users/"+uid);
+      await this.pull(true);clearTimeout(to);this.state="cloud";
+      this.pt=Date.now();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(Date.now()-this.pt>300000){this.pt=Date.now();this.pull(false)}}else this.flush()});
+    }catch(e){clearTimeout(to);this.state="local";this.pill("บันทึกในเครื่องนี้เท่านั้น · แตะเพื่อสำรอง","warn");bkNudge()}},
+  async pull(first){if(!this.coll)return;let snap;try{snap=await this.coll.get()}catch(e){if(first)throw e;return}
+    const remote={};snap.docs.forEach(d=>{if(d.id.indexOf("s_")===0){const x=d.data()||{};const o={r:x.r||0,a:x.a||{}};if(x.w&&Object.keys(x.w).length)o.w=x.w;if(x.b&&Object.keys(x.b).length)o.b=x.b;remote[d.id.slice(2)]=o}else if(d.id==="profile"){const x=d.data()||{};if((x.t||0)>(PROF.data.t||0)||(x.locked&&!PROF.data.locked)){PROF.data=x;profSaveLocal();meBadge()}}});
+    let changedView=false;const all=new Set([...Object.keys(PS),...Object.keys(remote)]);
+    all.forEach(sid=>{if(!SETS[sid])return;const m=mergeSet(PS[sid],remote[sid]);
+      const before=JSON.stringify(PS[sid]||null);if(JSON.stringify(m)!==before){PS[sid]=m;toStore(sid);if(sid===st.set||st.q||(SETS[st.set]&&SETS[st.set].k==="info"))changedView=true}
+      if(JSON.stringify(m)!==JSON.stringify(remote[sid]||null)&&Object.keys(m.a).length+m.r+Object.keys(m.w||{}).length+Object.keys(m.b||{}).length>0)this.dirtySet(sid)});
+    try{localStorage.setItem(KEY2,JSON.stringify(PS))}catch(e){}
+    try{bmCount()}catch(e){}
+    if(changedView&&typeof render==="function")render(true);
+    if(dirty.size)this.schedule();else this.pill("บันทึกแล้ว ☁","ok")},
+  dirtySet(sid){dirty.add(sid)},
+  schedule(){if(!this.coll){if(this.state==="local")this.pill("บันทึกในเครื่องนี้เท่านั้น · แตะเพื่อสำรอง","warn");return}
+    this.pill(window.WEBX&&!this.fails?"บันทึกในเครื่องแล้ว · ซิงก์คลาวด์อีกสักครู่":"กำลังบันทึก…","wait");clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),this.fails?Math.min(300000,5000*2**this.fails):(window.WEBX?20000:1200))},
+  flush(){if(!this.coll)return;clearTimeout(this.timer);[...dirty].forEach(sid=>{dirty.delete(sid);this.push(sid)})},
+  async push(sid,retry){if(this.inflight[sid]){this.again[sid]=1;return}this.inflight[sid]=1;
+    try{const P=PS[sid]||{r:0,a:{}};await this.coll.doc("s_"+sid).set({r:P.r||0,a:P.a||{},w:P.w||{},b:P.b||{},t:Date.now()});this.fails=0;
+      if(!dirty.size&&!Object.keys(this.inflight).some(k=>k!==sid&&this.inflight[k]))this.pill("บันทึกแล้ว ☁","ok")}
+    catch(e){const c=e&&e.code;
+      if(c==="unavailable"&&!retry){this.inflight[sid]=0;setTimeout(()=>this.push(sid,true),800+Math.random()*1200);return}
+      if(c==="quota_exceeded")this.pill("ที่เก็บคลาวด์เต็ม — ยังบันทึกในเครื่องอยู่","warn");
+      else if(c==="invalid_argument"||c==="not_granted"||c==="revoked"){this.coll=null;this.state="local";this.why="viewer";this.pill("บันทึกในเครื่องนี้เท่านั้น · แตะเพื่อสำรอง","warn");bkNudge()}
+      else{dirty.add(sid);this.fails=Math.min((this.fails||0)+1,6);this.pill("คลาวด์ไม่ว่างชั่วคราว · บันทึกในเครื่องแล้ว จะซิงก์ให้เอง","warn");clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),Math.min(300000,5000*2**this.fails))}}
+    finally{this.inflight[sid]=0;if(this.again[sid]){this.again[sid]=0;this.push(sid)}}}
+};
+/* ---- backup / restore progress (สำหรับคนที่บันทึกคลาวด์ไม่ได้ เช่น เพื่อนนอกทีม) ---- */
+let LSOK=true;try{localStorage.setItem("lubdub-ls-test","1");LSOK=localStorage.getItem("lubdub-ls-test")==="1"}catch(e){LSOK=false}
+function bkPack(){const o={};Object.keys(PS).forEach(sid=>{const P=PS[sid];if(!P)return;const a={};Object.keys(P.a||{}).forEach(k=>{const e=P.a[k];if(e&&e[0]!=null)a[k]=e});if(Object.keys(a).length||P.r||(P.w&&Object.keys(P.w).length)||(P.b&&Object.keys(P.b).length)){const x={r:P.r||0,a};if(P.w&&Object.keys(P.w).length)x.w=P.w;if(P.b&&Object.keys(P.b).length)x.b=P.b;o[sid]=x}});
+  let prof=null;try{prof=PROF.data&&PROF.data.locked?PROF.data:null}catch(e){}return JSON.stringify({v:2,ps:o,prof})}
+function rawInflate(src){let pos=0,bb=0,bc=0;const out=[];
+function bits(n){while(bc<n){if(pos>=src.length)throw new Error("trunc");bb|=src[pos++]<<bc;bc+=8}const v=bb&((1<<n)-1);bb>>>=n;bc-=n;return v}
+function build(lens){const cnt=new Uint16Array(16),offs=new Uint16Array(16);lens.forEach(l=>cnt[l]++);cnt[0]=0;for(let i=1;i<16;i++)offs[i]=offs[i-1]+cnt[i-1];const sym=new Uint16Array(lens.length);lens.forEach((l,i)=>{if(l)sym[offs[l]++]=i});return{cnt,sym}}
+function dec(t){let code=0,first=0,idx=0;for(let l=1;l<16;l++){code|=bits(1);const c=t.cnt[l];if(code-first<c)return t.sym[idx+code-first];idx+=c;first+=c;first<<=1;code<<=1}throw new Error("bad code")}
+const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+let fl,fd;{const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);fl=build(l);fd=build(new Array(30).fill(5))}
+let last;do{last=bits(1);const type=bits(2);
+ if(type===0){bb=0;bc=0;if(pos+4>src.length)throw new Error("trunc");const len=src[pos]|src[pos+1]<<8;pos+=4;if(pos+len>src.length)throw new Error("trunc");for(let i=0;i<len;i++)out.push(src[pos++])}
+ else if(type===1||type===2){let lt=fl,dt=fd;
+  if(type===2){const hl=bits(5)+257,hd=bits(5)+1,hc=bits(4)+4,ord=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],cl=new Array(19).fill(0);for(let i=0;i<hc;i++)cl[ord[i]]=bits(3);const ct=build(cl),L=[];
+   while(L.length<hl+hd){const s=dec(ct);if(s<16)L.push(s);else if(s===16){const p=L[L.length-1];for(let r=3+bits(2);r--;)L.push(p)}else if(s===17){for(let r=3+bits(3);r--;)L.push(0)}else{for(let r=11+bits(7);r--;)L.push(0)}}
+   lt=build(L.slice(0,hl));dt=build(L.slice(hl))}
+  for(;;){const s=dec(lt);if(s<256)out.push(s);else if(s===256)break;else{const k=s-257;const len=LB[k]+bits(LE[k]);const d=dec(dt);const dist=DB[d]+bits(DE[d]);for(let i=0;i<len;i++)out.push(out[out.length-dist])}}}
+ else throw new Error("bad block")}while(!last);return new Uint8Array(out)}
+async function bkEncode(txt){let c;try{if(window.CompressionStream){const cs=new Blob([txt]).stream().pipeThrough(new CompressionStream("deflate-raw"));const buf=new Uint8Array(await new Response(cs).arrayBuffer());let b="";buf.forEach(x=>b+=String.fromCharCode(x));c="R2Z:"+btoa(b)}}catch(e){}if(!c)c="R2J:"+btoa(unescape(encodeURIComponent(txt)));return c+"~"+(c.length-4)}
+function bkErr(k){const e=new Error(k);e.k=k;return e}
+async function bkDecode(code){code=String(code||"").replace(/[\u200B-\u200D\u2060\uFEFF\s]/g,"");const m=code.match(/R2([ZJ])[:：]/i);if(!m)throw bkErr("noprefix");const kind=m[1].toUpperCase();let rest=code.slice(m.index+m[0].length);
+  let want=null;const t=rest.match(/^([A-Za-z0-9+\/=_-]*)~(\d+)/);if(t){rest=t[1];want=+t[2]}else rest=(rest.match(/^[A-Za-z0-9+\/=_-]*/)||[""])[0];
+  rest=rest.replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,"");if(want!=null&&rest.length<want-2)throw bkErr("trunc");while(rest.length%4)rest+="=";
+  let bin;try{bin=atob(rest)}catch(e){throw bkErr("b64")}if(kind==="J"){try{return decodeURIComponent(escape(bin))}catch(e){throw bkErr("trunc")}}
+  const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  if(window.DecompressionStream){try{const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return await new Response(ds).text()}catch(e){}}
+  try{return new TextDecoder().decode(rawInflate(u))}catch(e){throw bkErr(e.message==="trunc"?"trunc":"bad")}}
+
+/* ---- local mirror: IndexedDB + Cache Storage beside localStorage (user 22 Nov 16:06: friends' progress not saving) ---- */
+const DIAG={ls:null,idb:null,cache:null,lsN:0,idbN:0,cacheN:0,src:"",persist:null,saves:0,err:""};
+function psCount(o){let n=0;try{Object.values(o||{}).forEach(P=>Object.values((P&&P.a)||{}).forEach(e=>{if(e&&e[0]!=null)n++}))}catch(e){}return n}
+function idbOpen(){return new Promise((res,rej)=>{try{const r=indexedDB.open("lubdub",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function idbGet(k){const db=await idbOpen();return new Promise((res,rej)=>{const t=db.transaction("kv","readonly").objectStore("kv").get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error)})}
+async function idbPut(k,v){const db=await idbOpen();return new Promise((res,rej)=>{const tx=db.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+let mirT=0;function mirrorSave(now){clearTimeout(mirT);const go=async()=>{const body=JSON.stringify({t:Date.now(),ps:PS,prof:(typeof PROF!=="undefined"&&PROF.data)||{}});DIAG.saves++;
+  try{await idbPut("ps",body);DIAG.idb="ok"}catch(e){DIAG.idb="ERR "+(e&&e.name||e)}
+  try{if(window.caches){const c=await caches.open("lubdub");await c.put(new Request(location.origin+"/__lubdub_ps"),new Response(body,{headers:{"content-type":"application/json"}}));DIAG.cache="ok"}else DIAG.cache="none"}catch(e){DIAG.cache="ERR "+(e&&e.name||e)}};
+  if(now)go();else mirT=setTimeout(go,400)}
+async function mirrorLoad(){DIAG.ls=LSOK?"ok":"ERR";DIAG.lsN=psCount(PS);let best=null,bestN=DIAG.lsN,src=DIAG.lsN?"ls":"";
+  const take=(raw,name)=>{try{const o=JSON.parse(raw);const n=psCount(o.ps);DIAG[name+"N"]=n;if(n>bestN){best=o;bestN=n;src=name}}catch(e){}};
+  try{const v=await idbGet("ps");DIAG.idb="ok";if(v)take(v,"idb")}catch(e){DIAG.idb="ERR "+(e&&e.name||e)}
+  try{if(window.caches){const c=await caches.open("lubdub");const r=await c.match(location.origin+"/__lubdub_ps");DIAG.cache="ok";if(r)take(await r.text(),"cache")}else DIAG.cache="none"}catch(e){DIAG.cache="ERR "+(e&&e.name||e)}
+  try{if(navigator.storage&&navigator.storage.persist)DIAG.persist=await navigator.storage.persist()}catch(e){}
+  DIAG.src=src||"none";
+  if(best){Object.keys(best.ps||{}).forEach(sid=>{PS[sid]=mergeSet(PS[sid],best.ps[sid])});try{if(best.prof&&typeof PROF!=="undefined"&&!Object.keys(PROF.data||{}).length){PROF.data=best.prof;profSaveLocal()}}catch(e){}
+    store={};Object.keys(PS).forEach(toStore);try{localStorage.setItem(KEY2,JSON.stringify(PS))}catch(e){}if(cloud.coll)Object.keys(best.ps||{}).forEach(sid=>cloud.dirtySet&&cloud.dirtySet(sid));
+    try{if(typeof render==="function")render(true);xp();score()}catch(e){}}
+  mirrorSave()}
+function diagCode(){const ua=navigator.userAgent;const br=/Line\//.test(ua)?"LINE":/FBAN|FBAV|Instagram/.test(ua)?"FB/IG":/CriOS|Chrome/.test(ua)?"Chrome":/Safari/.test(ua)?"Safari":"other";const os=/iPhone|iPad/.test(ua)?"iOS":/Android/.test(ua)?"Android":/Mac/.test(ua)?"Mac":/Win/.test(ua)?"Win":"?";
+  return ["LS:"+DIAG.ls+"/"+DIAG.lsN,"IDB:"+DIAG.idb+"/"+DIAG.idbN,"C:"+DIAG.cache+"/"+DIAG.cacheN,"src:"+DIAG.src,"now:"+bkCount(),"cloud:"+(cloud.coll?"on":cloud.why||"?"),"pst:"+DIAG.persist,os+"/"+br].join(" · ")}
+function bkCount(){let n=0;Object.values(PS).forEach(P=>Object.values(P.a||{}).forEach(e=>{if(e&&e[0]!=null)n++}));return n}
+function bkNudge(){try{if(sessionStorage.getItem("lubdub-bk-nudge"))return;sessionStorage.setItem("lubdub-bk-nudge","1")}catch(e){}setTimeout(()=>{const t=el("div","badgetoast qtoast");t.appendChild(el("span","bt-ic","💾"));const w=el("div");w.appendChild(el("small",null,cloud.why==="viewer"?"บัญชีนี้บันทึกคลาวด์ไม่ได้":"ยังบันทึกคลาวด์ไม่ได้"));w.appendChild(el("b",null,"แตะป้ายสีเหลืองข้างบนเพื่อสำรองความคืบหน้า"));t.appendChild(w);t.onclick=()=>{t.remove();bkPanel()};document.body.appendChild(t);setTimeout(()=>t.remove(),6500)},2500)}
+function bkPanel(){const m=el("div","pcmodal");const w=el("div","bkpop");m.appendChild(w);
+  const why={viewer:"บัญชีของคุณไม่ได้อยู่ในทีมเดียวกับเจ้าของหน้า ระบบจึงไม่ให้เขียนลงคลาวด์ ความคืบหน้าเก็บได้แค่ในเบราว์เซอร์นี้",signedout:"ยังไม่ได้ล็อกอิน Claude ความคืบหน้าเก็บได้แค่ในเบราว์เซอร์นี้",nodb:"ที่เก็บคลาวด์ไม่ตอบ ความคืบหน้าเก็บได้แค่ในเบราว์เซอร์นี้"}[cloud.why]||(cloud.state==="cloud"?"บันทึกลงคลาวด์อยู่แล้ว ☁ (สำรองเพิ่มไว้ก็ได้)":"ความคืบหน้าเก็บได้แค่ในเบราว์เซอร์นี้");
+  w.appendChild(el("h3",null,"💾 สำรอง / กู้คืนความคืบหน้า"));w.appendChild(el("p",null,why));
+  if(!LSOK)w.appendChild(el("p","bk-warn","⚠ เบราว์เซอร์นี้ไม่ยอมให้เก็บข้อมูล (เช่น โหมดส่วนตัว หรือเปิดในแอป) ปิดหน้าแล้วความคืบหน้าจะหาย ให้สำรองรหัสไว้ก่อนปิด หรือเปิดลิงก์ใน Safari/Chrome ปกติ"));
+  w.appendChild(el("p","bk-n","ตอนนี้ทำไปแล้ว "+bkCount()+" ข้อ"));{const dg=el("p","bk-diag","รหัสวินิจฉัย: "+diagCode());w.appendChild(dg)}
+  const ta=document.createElement("textarea");ta.className="bk-ta";ta.placeholder="กด 'สร้างรหัสสำรอง' หรือวางรหัสที่เคยสำรองไว้ตรงนี้";w.appendChild(ta);
+  const row=el("div","pd-acts");const b1=el("button","btn pd-go","สร้างรหัสสำรอง");const b2=el("button","btn","กู้คืนจากรหัส");const b3=el("button","btn","ปิด");[b1,b2,b3].forEach(b=>{b.type="button";row.appendChild(b)});w.appendChild(row);
+  const msg=el("p","pc-tip");w.appendChild(msg);
+  b1.onclick=async()=>{if(!bkCount()&&!confirm("เบราว์เซอร์นี้ยังไม่มีข้อที่ทำไว้เลย (0 ข้อ) รหัสที่ได้จะว่างเปล่า กู้คืนไปก็ไม่ได้อะไร\n\nถ้าเคยทำข้อสอบไว้ ให้เปิดเว็บในแอป/เบราว์เซอร์เดิมที่ใช้ทำ แล้วสร้างรหัสจากที่นั่น\n\nยังต้องการสร้างรหัสว่างอยู่ไหม?"))return;const code=await bkEncode(bkPack());ta.value=code;ta.focus();ta.select();let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(e){}
+    msg.textContent=(ok?"คัดลอกรหัสแล้ว ✨ ":"เลือกข้อความทั้งหมดแล้วกดคัดลอก ")+"เก็บไว้ในโน้ต/LINE ของตัวเอง แล้ววางกลับตรงนี้เมื่อต้องการกู้คืน (รหัสยาว "+code.length+" ตัวอักษร)";
+    try{const dl=await window.claude.use("downloads");if(dl){const d=el("button","btn","บันทึกเป็นไฟล์ .txt");d.type="button";d.onclick=async()=>{try{await dl.save({filename:"LubDub-progress.txt",data:new Blob([code],{type:"text/plain"})})}catch(e){}};row.insertBefore(d,b3)}}catch(e){}};
+  b2.onclick=async()=>{try{const o=JSON.parse(await bkDecode(ta.value));const ps=o.ps||{};if(!Object.keys(ps).length&&!(o.prof&&o.prof.locked)){msg.textContent="รหัสนี้อ่านได้ แต่ข้างในว่างเปล่า (0 ข้อ) — แปลว่าตอนสร้างรหัส เบราว์เซอร์นั้นยังไม่มีความคืบหน้าเลย ให้กลับไปเปิดเว็บในแอป/เบราว์เซอร์เดิมที่ใช้ทำข้อสอบ แตะป้ายสีเหลือง ดูว่า “ทำไปแล้ว X ข้อ” มากกว่า 0 แล้วค่อยสร้างรหัสใหม่ [รหัสปัญหา: empty]";return}let n=0;Object.keys(ps).forEach(sid=>{if(!SETS[sid])return;PS[sid]=mergeSet(PS[sid],ps[sid]);toStore(sid);dirty.add(sid);n++});
+      if(o.prof&&o.prof.locked&&!(PROF.data&&PROF.data.locked)){PROF.data=o.prof;try{profSaveLocal()}catch(e){}try{meBadge()}catch(e){}}
+      try{localStorage.setItem(KEY2,JSON.stringify(PS))}catch(e){}if(cloud.coll)cloud.schedule();msg.textContent="กู้คืนแล้ว "+n+" ชุด · รวม "+bkCount()+" ข้อ ✔";if(typeof render==="function")render(true);try{xp()}catch(e){}}
+    catch(e){const k=e&&e.k||"json";msg.textContent=({noprefix:"ไม่พบรหัส — รหัสต้องขึ้นต้นด้วย R2Z: หรือ R2J: ให้คัดลอกมาให้ครบตั้งแต่ตัวแรก",trunc:"รหัสไม่ครบ (ท้ายรหัสหายไป มักเกิดตอนส่งใน LINE/แชตที่ตัดข้อความยาว) — ให้กด “บันทึกเป็นไฟล์ .txt” ที่เครื่องเดิมแล้วใช้ปุ่ม “เปิดไฟล์รหัส” แทน หรือคัดลอกใหม่ทั้งหมด",b64:"รหัสมีตัวอักษรแปลกปน — ลองคัดลอกจากต้นทางใหม่ (อย่าพิมพ์เอง)",bad:"รหัสเสียหาย — ลองสร้างรหัสใหม่ที่เครื่องเดิม",json:"อ่านรหัสได้แต่ข้อมูลข้างในเสีย — ลองสร้างรหัสใหม่ที่เครื่องเดิม"})[k]+" [รหัสปัญหา: "+k+" · ยาว "+(ta.value||"").length+"]"}};
+  const fi=document.createElement("input");fi.type="file";fi.accept=".txt,text/plain";fi.hidden=true;w.appendChild(fi);const b4=el("button","btn","เปิดไฟล์รหัส (.txt)");b4.type="button";row.insertBefore(b4,b3);b4.onclick=()=>fi.click();
+  fi.onchange=async()=>{const f=fi.files&&fi.files[0];if(!f)return;try{ta.value=(await f.text()).trim();b2.click()}catch(e){msg.textContent="เปิดไฟล์ไม่ได้"}};
+  b3.onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="syncpill")bkPanel()});
+window.addEventListener("pagehide",()=>{try{localStorage.setItem(KEY2,JSON.stringify(PS))}catch(e){}mirrorSave(true);cloud.flush()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")mirrorSave(true)});
+const st={set:(sets.find(inEra)||sets[0]).id,mode:"practice",filter:"all",q:"",shuffle:false,seed:1,confirmReset:false,view:null,retry:null};
+try{const m=localStorage.getItem(KEY+":mode");if(m)st.mode=m}catch(e){}
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function ans(sid){return store[sid]||(store[sid]={})}
+setTimeout(()=>cloud.init(),0);
+
+// set chips
+const setsBox=$("sets");let lastG="";
+sets.forEach(s=>{
+  if(s.g!==lastG){setsBox.appendChild(el("span","grp",s.g));lastG=s.g}
+  const b=el("button","chip",s.short||s.name.replace("Summative ","").replace("Mock lab set ","Lab ").replace("Mock lab neuroimaging","Lab imaging").replace("Lab 3 mock (cerebrovascular)","Lab 3 vascular"));
+  b.type="button";b.dataset.id=s.id;b.title=s.name;
+  b.addEventListener("click",()=>{if(location.hash==="#"+s.id){st.view=null;render()}else location.hash=s.id});
+  setsBox.appendChild(b);
+});
+{const bx=$("blks");BLOCKS.forEach(([k,short,full,d,dt])=>{const b=el("button","blk");b.type="button";b.dataset.blk=k;b.setAttribute("role","tab");const on=hasBlk(k);
+  b.appendChild(el("b",null,short));b.appendChild(el("small",null,on?"สอบ "+dt:"เร็ว ๆ นี้"));if(!on){b.disabled=true;b.title=short+" กำลังเตรียมข้อสอบ"}b.onclick=()=>{if(ERA!==k)setEra(k)};bx.appendChild(b)})}
+function setEra(e,quiet){if(!hasBlk(e))return;ERA=e;try{localStorage.setItem("lubdub-blk",e)}catch(x){}eraUI();try{window.dispatchEvent(new CustomEvent("lb-blk",{detail:e}))}catch(x){}if(!quiet){if(SETS[st.set]&&!inEra(SETS[st.set]))st.set=(sets.find(inEra)||sets[0]).id;st.view="home";if(location.hash&&location.hash!=="#home")location.hash="home";else render()}}
+function eraUI(){const B=BLK(ERA);let g=null;[...setsBox.children].forEach(c=>{if(c.classList.contains("grp")){g=c;c.style.display="none";return}
+    const s=SETS[c.dataset.id];const on=s&&inEra(s);c.style.display=on?"":"none";if(on&&g)g.style.display=""});
+  document.querySelectorAll("#blks .blk").forEach(b=>{const on=b.dataset.blk===ERA;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});
+  const S=sets.filter(inEra),mc=S.filter(x=>x.k==="mcq").reduce((a,x)=>a+x.qs.length,0),lb=S.filter(x=>x.k!=="mcq").reduce((a,x)=>a+x.qs.length,0);
+  $("eyebrow").textContent="LubDub · "+B[2];$("h1t").textContent="คลังข้อสอบเก่า "+B[1];
+  $("lede2").textContent="ข้อสอบเก่า "+B[1]+" จากรุ่นพี่ "+S.filter(x=>x.typ==="past").map(x=>x.short).join(" · ")+" + Mock + Formative/TBL/Exercise/Lab รวม "+mc+" ข้อ"+(lb?" · บัตรคำถาม SAQ "+lb+" ข้อ":"")+" · สอบ "+B[4];
+  $("q").placeholder="ค้นหาใน "+B[1]+" เช่น "+({cvs:"Brugada, PV loop, Kawasaki",renal:"GFR, nephrotic",neuro2:"Parkinson, aphasia",respi:"V/Q, asthma"}[ERA]||"");try{document.title="LubDub · "+B[1]}catch(e){}}
+eraUI();
+
+function setPressed(ids,on){ids.forEach(id=>$(id).setAttribute("aria-pressed",String(id===on)))}
+$("mPractice").onclick=()=>{st.mode="practice";persistMode();render()};
+$("mKey").onclick=()=>{st.mode="key";persistMode();render()};
+function persistMode(){try{localStorage.setItem(KEY+":mode",st.mode)}catch(e){}}
+$("fAll").onclick=()=>{st.filter="all";render()};
+$("fTodo").onclick=()=>{st.filter="todo";render()};
+$("fWrong").onclick=()=>{st.filter="wrong";render()};
+let t;$("q").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value.trim();render()},160)});
+$("shuffle").onclick=()=>{st.shuffle=!st.shuffle;st.seed=Math.floor(Math.random()*1e9);render()};
+let redoArm=false;
+$("redo").onclick=()=>{
+  if(!redoArm){redoArm=true;$("redo").textContent="แตะอีกครั้งเพื่อเริ่มใหม่";setTimeout(()=>{redoArm=false;$("redo").textContent="ทำซ้ำชุดนี้"},3000);return}
+  redoArm=false;$("redo").textContent="ทำซ้ำชุดนี้";delete store[st.set];save();st.mode="practice";st.filter="all";st.shuffle=true;st.seed=Math.floor(Math.random()*1e9);render();window.scrollTo(0,0)};
+$("reset").onclick=()=>{
+  if(!st.confirmReset){st.confirmReset=true;$("reset").textContent="กดอีกครั้งเพื่อยืนยัน";setTimeout(()=>{st.confirmReset=false;$("reset").textContent="ล้างคำตอบชุดนี้"},3000);return}
+  st.confirmReset=false;$("reset").textContent="ล้างคำตอบชุดนี้";delete store[st.set];save();render();
+};
+
+const IMGSETS=DATA.filter(s=>s.img).map(s=>s.id);
+const loading={};
+function need(id){if(!IMGSETS.includes(id)||loading[id])return;loading[id]=1;const sc=document.createElement("script");sc.src="img/"+id+".js"+(window.IMGV&&IMGV[id]?"?v="+IMGV[id]:"");
+  sc.onload=()=>render(true);sc.onerror=()=>{loading[id]=0};document.head.appendChild(sc)}
+function imgsFor(s,n){const B=window.__IMG&&window.__IMG[s.id];if(!B)return null;const ix=B.m[String(n)];return ix?ix.map(i=>B.p[i]):[]}
+function fig(s,n){const L=imgsFor(s,n);if(!L||!L.length)return null;const f=el("div","fig");
+  const B=window.__IMG[s.id],O=B.o&&B.o[String(n)];
+  L.forEach(u=>{const im=document.createElement("img");im.alt="รูปประกอบข้อ "+n;im.onclick=()=>im.classList.toggle("big");if(O)ovImg(s.id+":"+n,u,O,im);else im.src=u;f.appendChild(im)});return f}
+const OVC={};function ovImg(key,u,O,im){if(OVC[key]){im.src=OVC[key];return}const g=new Image();g.onload=()=>{try{const c=document.createElement("canvas");c.width=g.naturalWidth;c.height=g.naturalHeight;const x=c.getContext("2d");x.drawImage(g,0,0);
+  O.forEach(([a,b,w,h,lab])=>{const X=a*c.width,Y=b*c.height,W=w*c.width,H=h*c.height;x.fillStyle="#2b2200";x.fillRect(X,Y,W,H);x.strokeStyle="#ffd60a";x.lineWidth=3;x.strokeRect(X,Y,W,H);x.fillStyle="#ffd60a";x.font="bold "+Math.round(Math.max(15,Math.min(H*0.85,30)))+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(lab,X+W/2,Y+H/2+1)});
+  OVC[key]=c.toDataURL("image/jpeg",0.85);im.src=OVC[key]}catch(e){im.src=u}};g.onerror=()=>{im.src=u};g.src=u}
+function ewMark(s,q,ok){if(s.k==="mcq"?!q[3]:s.k!=="lab")return;const k=qix(s).byN[q[0]];if(!k)return;const P=PS[s.id]||(PS[s.id]={r:0,a:{}});const w=P.w||(P.w={});const e=w[k],now=Date.now();
+  if(!ok)w[k]=[(e&&!e[3]?e[0]:0)+1,now,0,0];else if(e&&!e[3])w[k]=[e[0],now,(e[2]||0)+1,0];else return;dirty.add(s.id)}
+function ewGet(s,q){const P=PS[s.id];const k=P&&P.w&&qix(s).byN[q[0]];const e=k&&P.w[k];return e&&!e[3]?e:null}
+function everWrong(s,q){return (s.k==="lab"||(s.k==="mcq"&&q[2].length))&&(!!ewGet(s,q)||isWrong(s,q))}
+/* 🔖 bookmarks: PS[sid].b[key]=[1|0,ts] (synced like answers) */
+function bmOn(s,q){const P=PS[s.id];const k=P&&P.b&&qix(s).byN[q[0]];return !!(k&&P.b[k]&&P.b[k][0])}
+function bmToggle(s,q){const k=qix(s).byN[q[0]];if(!k)return false;const P=PS[s.id]||(PS[s.id]={r:0,a:{}});const b=P.b||(P.b={});const on=!(b[k]&&b[k][0]);b[k]=[on?1:0,Date.now()];dirty.add(s.id);save();bmCount();return on}
+function allBm(){const L=[];Object.keys(PS).forEach(sid=>{const s=SETS[sid],P=PS[sid];if(!s||!P||!P.b)return;const ix=qix(s);Object.keys(P.b).forEach(k=>{const e=P.b[k],q=ix.byQ[k];if(e&&e[0]&&q)L.push([sid,q[0],e[1]||0])})});return L.sort((a,b)=>b[2]-a[2])}
+function bmCount(){const c=document.getElementById("bmN");if(c){const n=allBm().length;c.textContent=n?String(n):""}}
+const BMSVG='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
+function bmBtn(s,q){const b=el("button","bm-btn");b.type="button";b.innerHTML=BMSVG;const set=on=>{b.classList.toggle("on",on);b.title=on?"เอาออกจากข้อที่บันทึกไว้":"บันทึกข้อนี้ไว้ดู (🔖)";b.setAttribute("aria-pressed",String(on))};set(bmOn(s,q));
+  b.onclick=e=>{e.stopPropagation();const on=bmToggle(s,q);set(on);if(st.view==="bm"&&!on)setTimeout(()=>render(true),250)};return b}
+function ewOff(s,q){const P=PS[s.id];const k=qix(s).byN[q[0]];if(!P||!k)return;const w=P.w||(P.w={});w[k]=[(w[k]&&w[k][0])||1,Date.now(),(w[k]&&w[k][2])||0,1];dirty.add(s.id);save()}
+function ewSeed(){Object.keys(PS).forEach(sid=>{const s=SETS[sid];if(!s||(s.k!=="mcq"&&s.k!=="lab"))return;s.qs.forEach(q=>{if(isWrong(s,q)&&!ewGet(s,q)){const P=PS[sid],k=qix(s).byN[q[0]];if(!k)return;const w=P.w||(P.w={});if(!w[k])w[k]=[1,(P.a[k]&&P.a[k][1])||1,0,0]}})})}
+function isWrong(s,q){const a=ans(s.id)[q[0]];if(s.k==="lab")return a==="N";return s.k==="mcq"&&q[2].length&&a&&a!==q[3]}
+function isDone(s,q){return ans(s.id)[q[0]]!=null}
+
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
+
+function card(s,q,showSet){
+  const d=el("div","q");
+  const meta=el("div","qmeta");
+  if(showSet){const st2=el("span","tag set",s.name);meta.appendChild(st2)}
+  meta.appendChild(el("span","num",s.k==="lab"?"Station "+(s.qs.indexOf(q)+1||q[0]):"ข้อ "+q[0]));
+  if(s.k==="mcq"){
+    if(q[6])meta.appendChild(s.pred?el("span","tg "+q[9],q[6]):el("span","tag",q[6]));
+    const hasImg=(imgsFor(s,q[0])||[]).length>0;
+    if(q[8]&&!hasImg&&!(window.__IMG&&!window.__IMG[s.id]&&IMGSETS.includes(s.id))){const a=el("a","tag img","มีรูปในต้นฉบับ ↗");a.href=s.doc||DOC;a.target="_blank";a.rel="noopener";meta.appendChild(a)}
+  }
+  if(s.k==="mcq"?q[10]:(s.k==="lab"&&q[3]===1))meta.appendChild(el("span","tag unc","เฉลยโดยผู้ทำเว็บ ยังไม่ยืนยัน"));
+  meta.appendChild(bmBtn(s,q));
+  d.appendChild(meta);
+  if(s.k==="mcq")mcq(d,s,q);else lab(d,s,q);
+  return d;
+}
+
+function mcq(d,s,q){
+  const [n,stem,opts,key,kt,exp,topic,shared]=q;
+  if(shared)d.appendChild(el("p","shared",shared));
+  d.appendChild(el("p","stem",stem||"(ดูโจทย์ในต้นฉบับ)"));
+  const fg=fig(s,n);if(fg)d.appendChild(fg);
+  const inRetry=st.view==="retry"&&!st.q&&st.rdone;const picked=inRetry?st.rdone[s.id+":"+n]:ans(s.id)[n];
+  const showKey=st.mode==="key"||picked!=null;
+  if(opts.length){
+    const box=el("div","opts");
+    opts.forEach((o,i)=>{
+      const L=LET[i];const b=el("button","opt");b.type="button";
+      b.appendChild(el("span","L",L));b.appendChild(el("span",null,o));
+      if(showKey){b.disabled=true;if(L===key)b.classList.add("correct");if(picked===L&&L!==key)b.classList.add("wrong")}
+      else b.addEventListener("click",()=>{if(window.WEBX)try{WEBX.pick(s,q,L)}catch(e){}ans(s.id)[n]=L;ewMark(s,q,L===q[3]);onAnswer(q[3]?L===q[3]:null,b);if(inRetry){st.rdone[s.id+":"+n]=L;setTimeout(()=>render(true),0)}save();const nd=card(s,q,!!st.q);d.replaceWith(nd);score()});
+      box.appendChild(b);
+    });
+    d.appendChild(box);
+    if(picked!=null&&key)d.classList.add(picked===key?"ok":"bad");
+    {const e=ewGet(s,q);if(e&&(inRetry||st.filter==="wrong"||picked!=null)){const t=el("div","ew-tag");t.appendChild(el("span",null,"🔁 เคยตอบผิด "+e[0]+" ครั้ง"+(e[2]?" · ตอบถูกแล้ว "+e[2]+" ครั้ง":"")));
+      if(picked!=null&&picked===key){const x=el("button","ew-off","✓ จำได้แล้ว เอาออกจากรายการทบทวน");x.type="button";x.onclick=ev=>{ev.stopPropagation();ewOff(s,q);t.replaceChildren(el("span",null,"เอาออกจากรายการทบทวนแล้ว ✓"));score()};t.appendChild(x)}
+      d.appendChild(t)}}
+  }else if(!showKey){
+    const b=el("button","btn reveal","ดูเฉลย");b.type="button";
+    b.onclick=()=>{ans(s.id)[n]="seen";save();d.replaceWith(card(s,q,!!st.q));score()};
+    d.appendChild(b);
+  }
+  if(showKey&&key){
+    const a=el("div","ans");
+    const line=el("div");line.appendChild(document.createTextNode("เฉลย: "));
+    const idx=LET.indexOf(key);const txt=kt||(opts[idx]||"");
+    line.appendChild(el("b",null,key+(txt?". "+txt:"")));a.appendChild(line);
+    if(exp)a.appendChild(el("div","exp",exp));
+    if(window.WEBX)try{WEBX.dist(a,s,q,picked)}catch(e){}
+    d.appendChild(a);
+  }
+}
+
+const REDO={};
+function lab(d,s,q){
+  const [n,prompt,keyl]=q;
+  const fg=fig(s,n);if(fg)d.appendChild(fg);else if(IMGSETS.includes(s.id)&&!(window.__IMG&&window.__IMG[s.id]))d.appendChild(el("div","fig loadingfig","กำลังโหลดรูป…"));
+  const ul=el("ul","prompt");
+  (prompt.length?prompt:["Identify the structure shown (ดูรูป)"]).forEach(p=>ul.appendChild(el("li",null,p)));
+  d.appendChild(ul);
+  const inRetry=st.view==="retry"&&!st.q&&st.rdone,rk=s.id+":"+n;let cur=inRetry?st.rdone[rk]:ans(s.id)[n];
+  if(REDO[rk]==="r")cur=null;else if(REDO[rk]==="s")cur=1;
+  const seen=(st.mode==="key"&&!REDO[rk])||cur!=null;
+  if(!seen){const b=el("button","btn reveal","ดูเฉลย");b.type="button";b.onclick=()=>{if(REDO[rk]){REDO[rk]="s"}else{if(inRetry)st.rdone[rk]=1;if(ans(s.id)[n]==null)ans(s.id)[n]=1;save()}d.replaceWith(card(s,q,!!st.q));score()};d.appendChild(b)}
+  else{const a=el("div","ans");const k=el("ul","keylist");(keyl.length?keyl:["(ไม่มีเฉลยในต้นฉบับ)"]).forEach(x=>k.appendChild(el("li",null,x)));a.appendChild(k);d.appendChild(a);
+    const mk=el("div","selfmark");mk.appendChild(el("span","sm-q",cur==="Y"?"✓ ตอบถูก":cur==="N"?"✗ ตอบผิด (เข้ารายการ “ทำข้อที่เคยผิดใหม่”)":"ตอบได้ไหม? ให้คะแนนตัวเอง"));
+    if(cur!=="Y"&&cur!=="N")[["Y","✓ ถูก","sm-y"],["N","✗ ผิด","sm-n"]].forEach(([v,t,c])=>{const b=el("button","btn "+c,t);b.type="button";b.onclick=()=>{delete REDO[rk];ans(s.id)[n]=v;if(inRetry)st.rdone[rk]=v;ewMark(s,q,v==="Y");onAnswer(v==="Y",b);save();d.replaceWith(card(s,q,!!st.q));score()};mk.appendChild(b)});
+    {const rb=el("button","btn sm-redo","↻ ทำข้อนี้ใหม่");rb.type="button";rb.title="ซ่อนเฉลยแล้วลองตอบ station นี้อีกครั้ง";rb.onclick=()=>{REDO[rk]="r";d.replaceWith(card(s,q,!!st.q))};mk.appendChild(rb)}
+    a.appendChild(mk);if(cur==="Y")d.classList.add("ok");else if(cur==="N")d.classList.add("bad");
+    const e=ewGet(s,q);if(e){const t=el("div","ew-tag");t.appendChild(el("span",null,"🔁 เคยตอบผิด "+e[0]+" ครั้ง"+(e[2]?" · ตอบถูกแล้ว "+e[2]+" ครั้ง":"")));
+      if(cur==="Y"){const x=el("button","ew-off","✓ จำได้แล้ว เอาออกจากรายการทบทวน");x.type="button";x.onclick=ev=>{ev.stopPropagation();ewOff(s,q);t.replaceChildren(el("span",null,"เอาออกจากรายการทบทวนแล้ว ✓"));score()};t.appendChild(x)}
+      a.appendChild(t)}}
+}
+
+function score(){xp();if(st.view&&!st.q){$("scard").hidden=true;$("score").textContent="";return}
+  $("scard").hidden=true;
+  if(st.q){$("score").textContent="";return}
+  const s=SETS[st.set];const A=ans(s.id);
+  if(s.k==="info"&&s.sz){$("score").textContent="";return}
+  if(s.k==="info"){let ok=0,done=0,tot=0;sets.filter(x=>x.pred&&x.k==="mcq").forEach(x=>x.qs.forEach(q=>{tot++;const a=ans(x.id)[q[0]];if(a){done++;if(a===q[3])ok++}}));
+    const sp=$("score");sp.innerHTML="";sp.append("ข้อสอบคาดการณ์ทั้งหมด: ถูก ");sp.appendChild(el("b",null,ok));sp.append(" / ทำแล้ว "+done+" / "+tot);return}
+  if(s.k==="mcq"){
+    let done=0,ok=0,total=0;s.qs.forEach(q=>{if(!q[2].length)return;total++;const a=A[q[0]];if(a){done++;if(a===q[3])ok++}});
+    $("score").innerHTML="";const sp=$("score");
+    sp.append("ถูก ");sp.appendChild(el("b",null,ok));sp.append(" / ทำแล้ว "+done+" / "+total+" ข้อ"+(done?" · "+Math.round(ok*100/done)+"%":""));
+    if(total){const c=$("scard");c.hidden=false;const pct=done?Math.round(ok*100/done):null;$("scPct").textContent=pct==null?"–":pct+"%";
+      c.className="scard"+(pct==null?"":pct>=80?" good":pct>=60?" mid":" low");
+      $("scLine").textContent=done===total?"ทำครบทุกข้อแล้ว · ถูก "+ok+" จาก "+total+" ข้อ":"ถูก "+ok+" · ผิด "+(done-ok)+" · เหลือ "+(total-done)+" ข้อ";
+      $("scOk").style.width=(100*ok/total)+"%";$("scBad").style.width=(100*(done-ok)/total)+"%";
+      $("scSub").textContent=done===total?(pct>=80?"เยี่ยมมาก ลองทำซ้ำแบบสุ่มลำดับเพื่อเช็กว่าจำได้จริง":"กด “ข้อที่ผิด” ด้านบนเพื่อทวนเฉพาะข้อที่พลาด แล้วทำซ้ำชุดนี้อีกรอบ"):"ทำแล้ว "+done+" จาก "+total+" ข้อ"}
+  }else{
+    let done=s.qs.filter(q=>A[q[0]]!=null).length,ok=s.qs.filter(q=>A[q[0]]==="Y").length,bad=s.qs.filter(q=>A[q[0]]==="N").length;$("score").textContent="เปิดเฉลยแล้ว "+done+" / "+s.qs.length+" station"+(ok+bad?" · ให้คะแนนตัวเอง ถูก "+ok+" ผิด "+bad+" ("+Math.round(ok*100/(ok+bad))+"%)":"");
+  }
+}
+
+/* ---- XP & level ---- */
+const LV=[[0,"Mesoderm"],[100,"Heart tube"],[250,"Cardiac looping"],[450,"SA node"],[700,"AV node"],[1000,"Bundle of His"],[1400,"Purkinje fiber"],[1900,"Cardiomyocyte"],[2500,"Nephron"],[3200,"Glomerulus"],[4000,"Loop of Henle"],[5000,"Macula densa"],[6200,"Alveolus"],[7600,"Surfactant"],[9200,"Pons"],[10900,"Hippocampus"],[12700,"Cerebellum"],[14600,"Frank–Starling"],[16600,"Baroreflex"],[18700,"RAAS"],[20900,"V/Q matched"],[23200,"Cardiac output"],[25600,"Homeostasis"],[28000,"LubDub Legend"]];
+function xpCalc(){let x=0,ok=0,bad=0,seen=0;sets.forEach(s=>{if(!s.qs||s.k==="info")return;const A=store[s.id];if(!A)return;
+  s.qs.forEach(q=>{const a=A[q[0]];if(a==null)return;if(s.k==="mcq"&&q[2].length&&q[3]){if(a===q[3]){x+=10;ok++}else{x+=3;bad++}}else{x+=2;seen++}})});let qb=0;try{qb=questState().bonus}catch(e){}x+=qb;return{x,ok,bad,seen,qb}}
+function xp(){const r=xpCalc();let i=0;while(i+1<LV.length&&r.x>=LV[i+1][0])i++;const cur=LV[i][0],nxt=LV[i+1]?LV[i+1][0]:null;
+  $("xpLv").textContent=i;if(xp.icon!==i){$("xpIc").innerHTML=lvIcon(i,64);xp.icon=i}$("xpName").textContent=LV[i][1];$("xpPts").textContent=r.x.toLocaleString()+" XP";
+  $("xpFill").style.width=(nxt?Math.min(100,100*(r.x-cur)/(nxt-cur)):100)+"%";
+  $("xpSub").textContent=(nxt?"อีก "+(nxt-r.x).toLocaleString()+" XP ถึง Lv "+(i+1)+" "+LV[i+1][1]:"เลเวลสูงสุดแล้ว")+" · ถูก "+r.ok+" · ผิด "+r.bad+" · ถูก +10 ผิด +3"+(r.qb?" · ภารกิจ +"+r.qb:"");try{const q=questState();if(q.streak)$("xpSub").textContent+=" · 🔥 "+q.streak+" วันติด"}catch(e){}
+  const w=allWrong().length;$("retryAll").textContent="ทำข้อที่เคยผิดใหม่"+(w?" ("+w+")":"");$("retryAll").disabled=!w&&st.view!=="retry";
+  if(xp.last!=null&&i>xp.last)celebrate(i);xp.last=i;try{questCheck()}catch(e){}}
+const CHEER=["สุดยอดไปเลยคร้าฟ !!","ลุยต่ออีกนิด ใกล้แล้วค่ะห์ !!","สมองแน่นขึ้นทุกข้อเลยครับส์","Neuron ยิงสัญญาณรัว ๆ แล้วคร้าฟ","ภูมิใจในตัวเองได้เลยค่ะห์","ขยันแบบนี้ Summative สบายครับส์","ทำได้ดีมากค่ะห์ ไปต่อ!","Synapse แข็งแรงขึ้นทุกวันคร้าฟ","พักดื่มน้ำแล้วลุยต่อกันค่ะห์","อีกนิดเดียวก็ถึงฝั่งครับส์","เชื่อมือคุณเลยคร้าฟ","Myelin หนาขึ้น นำสัญญาณไวมากค่ะห์","จำแม่นขึ้นเรื่อย ๆ เลยครับส์","CEO ภูมิใจมากคร้าฟ !!","ข้อผิดคือครูที่ดีที่สุดค่ะห์","ทีละข้อ แต่ไปไกลมากแล้วครับส์","Purkinje cell ปรบมือให้เลยคร้าฟ","ใจสู้แบบนี้ ไม่มีอะไรยากค่ะห์"];
+function celebrate(n){document.querySelectorAll(".lvlayer").forEach(x=>x.remove());
+  const L=el("div","lvlayer");L.setAttribute("role","status");
+  const w=el("div","lvpop");const f=face(TEAM[0]);f.className="lvface";w.appendChild(f);
+  const t=el("div","lvtxt");const ic=el("span","lvicon");ic.innerHTML=lvIcon(n,56);t.appendChild(ic);t.appendChild(el("b",null,"Level "+n+" !!"));t.appendChild(el("span",null,LV[n][1]));t.appendChild(el("small",null,"— ภฟ กุลธวัช"));w.appendChild(t);L.appendChild(w);
+  const pool=CHEER.slice();for(let k=pool.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[pool[k],pool[r]]=[pool[r],pool[k]]}
+  const vw=Math.min(innerWidth,1100),vh=innerHeight;const rx=Math.min(vw*0.36,380),ry=Math.min(vh*0.32,240);
+  for(let k=0;k<n;k++){const a=-Math.PI/2+k*2*Math.PI/n;const m=el("div","lvmsg",pool[k%pool.length]);
+    if(innerWidth<560){const up=k%2===0,idx=Math.floor(k/2);m.style.left="calc(50% + "+(idx%2?18:-18)*(up?1:-1)+"px)";m.style.top="calc(50% "+(up?"- ":"+ ")+(118+idx*46)+"px)"}
+    else{m.style.left="calc(50% + "+(Math.cos(a)*rx).toFixed(0)+"px)";m.style.top="calc(50% + "+(Math.sin(a)*ry).toFixed(0)+"px)"}m.style.animationDelay=(0.15+k*0.12).toFixed(2)+"s, "+(0.6+k*0.12).toFixed(2)+"s";L.appendChild(m)}
+  L.onclick=()=>L.remove();document.body.appendChild(L);
+  setTimeout(()=>{L.classList.add("out");setTimeout(()=>L.remove(),400)},3600+n*350)}
+xp.last=null;
+function allWrong(){const out=[];sets.filter(inEra).forEach(s=>{if(s.k!=="mcq"&&s.k!=="lab")return;s.qs.forEach(q=>{if(everWrong(s,q))out.push([s.id,q[0]])})});return out}
+function startRetry(list,label){if(!list.length)return;st.rlabel=label||null;const r=rng(Math.floor(Math.random()*1e9));list=list.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  st.rdone={};st.retry=list;st.view="retry";st.q="";$("q").value="";
+  if(location.hash==="#ack")history.replaceState(null,"",location.pathname+location.search);render();window.scrollTo(0,0)}
+$("retryAll").onclick=()=>{if(st.view==="retry"&&!allWrong().length){render();return}startRetry(allWrong())};
+$("retrySet").onclick=()=>{const s=SETS[st.set];if(!s||(s.k!=="mcq"&&s.k!=="lab"))return;startRetry(s.qs.filter(q=>everWrong(s,q)).map(q=>[s.id,q[0]]))};
+/* ---- Acknowledgement ---- */
+const TEAM=[
+ {n:"ภฟ กุลธวัช",r:"INFJ · โสด",c:"#1d2033",h:1,s:"short",d:"",ceo:1},
+ {n:"ก้อย",r:"นักวิเคราะห์",c:"#7b3b8c",h:3,s:"long",d:"จัดอันดับหัวข้อจากสถิติข้อสอบ RA48–RA60 ให้ปีล่าสุดหนักสุด และสร้าง Study Zone"},
+ {n:"บอบบี้",r:"คนออกข้อสอบ",c:"#b0304a",h:1,s:"short",d:"เขียนข้อสอบคาดการณ์จากจุดที่สไลด์ทำตัวหนาหรือสีแดง และข้อแบบ which statement is correct / incorrect"},
+ {n:"โรเจอร์",r:"คนตรวจ",c:"#14794a",h:0,s:"short",d:"ตรวจข้อซ้ำ ทำความยาวตัวเลือกให้เท่ากัน และเปลี่ยนตัวลวงเป็นแบบ near-miss / mirror"},
+ {n:"มิ้นท์",r:"นักแกะข้อสอบเก่า",c:"#a0522d",h:2,s:"bun",d:"แกะข้อสอบเก่าทีละข้อ ว่าถาม concept ไหน แล้วต่อยอดเป็นมุมใหม่"},
+ {n:"หมอเอก",r:"อาจารย์แพทย์ประสาทวิทยา",c:"#f2f2f2",h:0,s:"short",d:"ตรวจ case คลินิกให้สมจริง และเฉลยตรงหลักเวชปฏิบัติ"},
+ {n:"ดร.ต้น",r:"นักวัดผลข้อสอบ",c:"#3d5a80",h:1,s:"short",d:"ตรวจคุณภาพตัวลวง จับข้อที่ใบ้คำตอบ และพบเฉลยต้นฉบับ RA59 Q34 ที่น่าจะผิด"},
+ {n:"เฟิร์น",r:"โค้ชการทบทวน",c:"#e07a5f",h:4,s:"long",d:"วางลำดับการทวน เน้นข้อที่ทำผิดบ่อย และปุ่มทำข้อที่ผิดใหม่"},
+ {n:"จูน",r:"นักออกแบบเกม",c:"#f2a541",h:2,s:"bun",d:"ออกแบบ XP เลเวล เหรียญรางวัล และคอมโบ ให้ทำข้อสอบแล้วสนุก"},
+ {n:"แจ็ค",r:"นักวาด pixel art",c:"#5c9ead",h:0,s:"short",d:"วาดสัตว์เลี้ยง neuron ไอคอนประจำเลเวล และตัวละครทุกตัว"},
+ {n:"ปุ๊กกี้",r:"นักทดสอบ UX บน iPad",c:"#9b5de5",h:3,s:"long",d:"ทดสอบทุกปุ่มบน iPad และมือถือ จับจุดที่ไม่ตรงกลางหรือกดยาก"},
+ {n:"พี่แอน",r:"HR ฝ่ายสรรหา",c:"#2a9d8f",h:4,s:"bun",d:"หาคนที่ใช่มาเติมงานที่ใหญ่เกินทีมเดิม ทั้งเฉลยข้อสอบเก่าและเฉลย lab"},
+ {n:"อ.พลอย",r:"ติวเตอร์ข้อสอบเก่า",c:"#e76f51",h:2,s:"long",d:"เขียนเฉลยข้อสอบเก่า RA48–RA60 ว่าทำไมข้อนี้ถูก และตัวลวงแต่ละตัวผิดตรงไหน"},
+ {n:"หมอบีม",r:"อาจารย์กายวิภาค lab",c:"#264653",h:0,s:"short",d:"ดูรูป spotter ที่ยังไม่มีเฉลย แล้วระบุโครงสร้างจากตำแหน่งลูกศร"},
+ {n:"น้องมุก",r:"ผู้ตรวจทานเฉลย",c:"#f4a261",h:1,s:"long",d:"เทียบเฉลยกับสไลด์ จับเฉลยต้นฉบับที่น่าจะผิด และติดป้าย * ให้ข้อมูลนอกสไลด์"},
+ {n:"ปุ่น",r:"ผู้รวบรวมข้อสอบเก่า",c:"#6a4c93",h:0,s:"short",top:1,d:"รวบรวมข้อสอบเก่า RA48–RA60, Textbook และ mock lab จากรุ่นพี่ให้อยู่ในที่เดียว คลังนี้และการแกะแนวข้อสอบทุกข้อเริ่มต้นได้เพราะงานของปุ่น"},
+ {n:"ACAD RA61",r:"ทีมออกข้อสอบ Mock MCQ",c:"#0f7b6c",h:3,s:"short",trio:1,d:"ทีมวิชาการ RA61 ผู้ออกข้อสอบ Mock MCQ RAID214 Summative 1 ทั้ง 42 ข้อ ครอบคลุม neuron, development, brainstem, CSF, BBB, spinal cord และ imaging ขอบคุณที่ทำข้อสอบฝึกดี ๆ ให้เพื่อน ๆ ได้ซ้อมมือก่อนสอบจริง"}];
+const HAIR=["#3a2a22","#1f1a24","#7a4b2a","#c48a3a","#5a2a1a"];
+function avFace(i){if(window.WEBX&&WEBX.avatar){try{const c=WEBX.avatar(i);if(c)return c}catch(e){}}return face(TEAM[i]||TEAM[1])}
+function face(m){const c=document.createElement("canvas");c.width=16;c.height=16;c.className="ackav";const g=c.getContext("2d");const r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  if(m.trio){r(0,0,16,16,"#2c3050");const sk="#f0c9a0",ey="#1d2033";
+    r(0,11,5,5,"#e9c46a");r(1,7,3,4,sk);r(1,6,3,1,HAIR[2]);r(0,7,1,3,HAIR[2]);r(1,8,1,1,ey);r(3,8,1,1,ey);
+    r(11,11,5,5,"#e76f51");r(12,7,3,4,sk);r(12,6,3,1,HAIR[0]);r(12,8,1,1,ey);r(14,8,1,1,ey);
+    r(4,10,8,6,m.c);r(5,4,6,6,sk);r(5,3,6,2,HAIR[m.h]);r(6,6,1,1,ey);r(9,6,1,1,ey);r(7,8,2,1,"#c0392b");r(7,10,2,1,"#ffffff");return c}
+  r(0,0,16,16,"#2c3050");r(4,9,8,7,m.c);r(5,3,6,6,"#f0c9a0");r(5,2,6,2,HAIR[m.h]);if(m.s==="long"){r(4,3,1,6,HAIR[m.h]);r(11,3,1,6,HAIR[m.h])}if(m.s==="bun")r(7,0,2,2,HAIR[m.h]);r(6,5,1,1,"#1d2033");r(9,5,1,1,"#1d2033");if(m.ceo){r(7,9,2,1,"#ffffff");r(7,10,2,4,"#c0392b");r(4,9,1,7,"#2c3e66");r(11,9,1,7,"#2c3e66")}return c}
+function ackPage(list){const box=el("div","ack");
+  box.appendChild(el("p","ack-intro","ขอบคุณรุ่นพี่ทุกรุ่นที่รวบรวมข้อสอบ เฉลย และคำอธิบายไว้ให้ LubDub แค่จัดให้อยู่ในที่เดียวและทำให้กดทำได้"));
+  const C={cvs:[["KEY PAST PAPER RA56–58","RA58 Academics · RA57 Vichakarn · RA56 Academics (เฉลยตัวหนา)"],["Summative RA59 + KEY question bank","RA59 Academic (Formative, TBL, Exercise, Lab pre/post-test)"],["Summative RA60 (ข้อที่จำมา) + MOCK EXAM","RA60 Academic Team"],["Summative 2021 (RA56) + ไฟล์เฉลยสีแดง","RA56 (คำอธิบายรวมไว้ในชุด RA56)"]]};
+  const B=BLK(ERA),L=C[ERA]||[];box.appendChild(el("h3",null,B[1]+" · "+B[2]));
+  const grid=el("div","ack-grid");L.forEach(([n,r])=>{const card=el("div","ack-card");const t=el("div");t.appendChild(el("b",null,n));t.appendChild(el("span","ack-role",r));card.appendChild(t);grid.appendChild(card)});box.appendChild(grid);
+  box.appendChild(el("p","ack-foot","ข้อที่ไม่มีเฉลยในเอกสารรุ่นพี่ (หรือเฉลยสองไฟล์ไม่ตรงกัน) ผู้ทำเว็บเฉลยเองพร้อมคำอธิบาย และติดป้าย “เฉลยโดยผู้ทำเว็บ ยังไม่ยืนยัน”"));
+  const back=el("a","btn","กลับไปทำข้อสอบ");back.href="#"+st.set;box.appendChild(back);list.appendChild(box)}
+
+/* ---- Home: progress pie ---- */
+const SVGNS="http://www.w3.org/2000/svg";
+function svgEl(t,a){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function lecStats(){return sets.filter(x=>x.k==="mcq").map(x=>{let done=0,ok=0;x.qs.forEach(q=>{const a=ans(x.id)[q[0]];if(a!=null){done++;if(a===q[3])ok++}});return{id:x.id,blk:x.blk,total:x.qs.length,done,ok}})}
+let homeSel=null;
+const PASTORD=DATA.filter(x=>x.typ==="past"||x.typ==="mock").map(x=>[x.id,x.short]);
+function setStats(ids){return ids.map(([id,lab])=>{const x=SETS[id];if(!x)return null;let done=0,ok=0;const mc=x.k==="mcq";x.qs.forEach(q=>{const a=ans(x.id)[q[0]];if(a!=null){done++;if(mc&&a===q[3])ok++}});
+  return{id,lec:lab,title:x.name,total:x.qs.length,done,ok:mc?ok:0,bad:mc?done-ok:0,lab:!mc}}).filter(Boolean)}
+
+const S2PRED=[["s2p_l19","L19"],["s2p_l20","L20"],["s2p_l21","L21"],["s2p_l22","L22"],["s2p_l23","L23"],["s2p_l25","L25"],["s2p_l26","L26"],["s2p_l27","L27"],["s2p_l28","L28"],["s2p_l29","L29"],["s2p_l34","L34"],["s2p_l35","L35"],["s2p_l36","L36"],["s2p_l37","L37"]];const S2LAB=[["s2ml61","Mock RA61"],["s2ml67","Mock 6–7"],["s2ms1","Mock 1"],["s2ms2","Mock 2"],["s2ms3","Mock 3"],["s2ms4","Mock 4"],["s2ms5","Mock 5"],["s2ms6","Mock 6"],["s2ms7","Mock 7"],["s2ms8","Mock 8"],["s2ms9","Mock 9"],["s2ms10","Mock 10"],["s2ms11","Mock 11"],["s2ms12","Mock 12"],["s2pt6","PT6"],["s2pt7","PT7"],["s2pt8","PT8"],["s2pt10","PT10"],["s2lb6","Lab 6"],["s2lb7","Lab 7"],["s2lb8","Lab 8"],["s2lb9","Lab 9"],["s2lb10","Lab 10"],["s2lb11","Lab 11"]];
+function statsFor(kind){const S=sets.filter(inEra);if(kind==="co")return setStats(S.filter(x=>x.typ==="past"||x.typ==="mock").map(x=>[x.id,x.short]));if(kind==="typ")return setStats(S.filter(x=>x.typ!=="past"&&x.typ!=="mock").map(x=>[x.id,x.short]));return []}
+const HSEL={};const HKINDS=[["pred","คาดการณ์ราย lecture","แต่ละชิ้นคือ 1 lecture ขนาดตามจำนวนข้อคาดการณ์"],["past","ข้อสอบเก่าแต่ละรุ่น","แต่ละชิ้นคือข้อสอบเก่า 1 รุ่น ขนาดตามจำนวนข้อ"],["lab","Lab / spotter","แต่ละชิ้นคือ lab/spotter 1 ชุด ขนาดตามจำนวน station"]];
+const HKINDS2=[["co","ข้อสอบเก่าแต่ละรุ่น","แต่ละชิ้นคือข้อสอบ 1 รุ่น (Summative / Mock) ขนาดตามจำนวนข้อ"],["typ","แยกตามประเภทชุด","Formative · TBL · Exercise · Lab · SAQ"]];
+function homePage(list){const box=el("div","home");const s1=false;const HK=HKINDS2;$("title").textContent="ภาพรวมความคืบหน้า "+BLK(ERA)[1];
+  const all=HK.map(([k])=>statsFor(k));const T=all.flat().reduce((a,x)=>a+x.total,0),D=all.flat().reduce((a,x)=>a+x.done,0);
+  const sc=$("score");sc.textContent="";const hc=el("span","home-count");hc.append("ทำไปแล้ว ");hc.appendChild(el("b",null,D+" / "+T));hc.append(" ข้อ");sc.appendChild(hc);
+  box.appendChild(el("p","home-intro",hasBlk(ERA)?"ความคืบหน้าแยกตามรุ่นและประเภทชุด — สียิ่งเข้มยิ่งทำไปมาก · ชี้หรือแตะชิ้นเพื่อดูรายละเอียด":"วิชานี้กำลังเตรียมข้อสอบ"));
+  if(window.WEBX)try{WEBX.home(box,s1)}catch(e){}
+  questPanel(box);
+  const sum=el("div","home-sum");HK.forEach(([k,t],i)=>{const S=all[i];const tt=S.reduce((a,x)=>a+x.total,0),dd=S.reduce((a,x)=>a+x.done,0);const c=el("a","hs-card boing");c.style.setProperty("--d",(i*0.15)+"s");c.href="#home-"+k;c.onclick=e=>{e.preventDefault();const t2=document.getElementById("home-"+k);t2&&t2.scrollIntoView({behavior:"smooth",block:"start"})};
+    c.appendChild(el("span",null,t));c.appendChild(el("b",null,Math.round(100*dd/Math.max(1,tt))+"%"));c.appendChild(el("small",null,dd+" / "+tt+(k==="lab"||k==="s2lab"?" station":" ข้อ")));const bar=el("i");bar.style.setProperty("--p",(dd/Math.max(1,tt)).toFixed(3));c.appendChild(bar);sum.appendChild(c)});box.appendChild(sum);
+  HK.forEach(([k,t,intro],i)=>homeSec(box,k,t,intro,all[i]));list.appendChild(box)}
+function s2Topics(root){const T={};sets.filter(x=>x.s2&&x.k==="mcq"&&!x.id.startsWith("s2p_")).forEach(x=>x.qs.forEach(q=>{const t=q[6]||"อื่น ๆ";const o=T[t]||(T[t]={n:0,d:0,ok:0,items:[]});o.n++;o.items.push([x.id,q[0]]);const a=ans(x.id)[q[0]];if(a!=null){o.d++;if(a===q[3])o.ok++}}));
+  const sec=el("section","home-sec s2top");sec.appendChild(el("h2","home-h","ราย topic (รวมทุกรุ่น)"));sec.appendChild(el("p","home-intro","แตะหัวข้อเพื่อทำข้อของ topic นั้นจากทุกรุ่นรวมกัน (สุ่มลำดับ)"));
+  const g=el("div","s2t-grid");Object.keys(T).sort((a,b)=>T[b].n-T[a].n).forEach(t=>{const o=T[t];const b=el("button","s2t");b.type="button";b.appendChild(el("span",null,t));b.appendChild(el("b",null,o.d+"/"+o.n));const i=el("i");i.style.setProperty("--p",(o.d/o.n).toFixed(3));b.appendChild(i);
+    b.onclick=()=>{st.topicT=t;startRetry(o.items.slice().sort(()=>Math.random()-.5),t)};g.appendChild(b)});sec.appendChild(g);root.appendChild(sec)}
+function homeSec(root,kind,ttl,intro,S){const box=el("section","home-sec");box.id="home-"+kind;let homeSel=HSEL[kind]||null;box.appendChild(el("h2","home-h",ttl));
+  const tot=S.reduce((a,x)=>a+x.total,0),dn=S.reduce((a,x)=>a+x.done,0);
+  box.appendChild(el("p","home-intro",intro+" · ทำแล้ว "+dn+" / "+tot));
+  const wrap=el("div","home-wrap");const fig=el("div","pie-box boing");fig.style.setProperty("--d","0s");
+  const sz=320,cx=160,cy=160,R=150,r0=58;const svg=svgEl("svg",{viewBox:"0 0 "+sz+" "+sz,class:"pie",role:"img","aria-label":"แผนภูมิความคืบหน้า "+ttl});
+  let a0=-Math.PI/2;const paths={};
+  const arc=(a1,a2)=>{const big=a2-a1>Math.PI?1:0;const p=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const [x1,y1]=p(a1,R),[x2,y2]=p(a2,R),[x3,y3]=p(a2,r0),[x4,y4]=p(a1,r0);
+    return "M"+x1+" "+y1+"A"+R+" "+R+" 0 "+big+" 1 "+x2+" "+y2+"L"+x3+" "+y3+"A"+r0+" "+r0+" 0 "+big+" 0 "+x4+" "+y4+"Z"};
+  S.forEach(x=>{const a1=a0,a2=a0+2*Math.PI*x.total/tot;a0=a2;const g=svgEl("g",{class:"slice",tabindex:"0",role:"button","aria-label":x.lec+" ทำแล้ว "+x.done+" จาก "+x.total});
+    const d=arc(a1,a2);g.appendChild(svgEl("path",{d,class:"sl-base"}));const pct=x.total?x.done/x.total:0;
+    g.appendChild(svgEl("path",{d,class:"sl-fill","fill-opacity":(0.12+0.88*pct).toFixed(2)}));
+    const am=(a1+a2)/2,rm=(R+r0)/2;const tx=svgEl("text",{x:cx+rm*Math.cos(am),y:cy+rm*Math.sin(am)+4,class:"sl-lab"+(pct>0.55?" on":"")});tx.textContent=x.lec;g.appendChild(tx);
+    const pick=()=>{HSEL[kind]=homeSel=x.id;showDet(x);svg.querySelectorAll(".slice").forEach(s=>s.classList.toggle("sel",s===g))};
+    g.addEventListener("mouseenter",pick);
+    g.addEventListener("click",pick);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});paths[x.id]=g;svg.appendChild(g)});
+  const c1=svgEl("text",{x:cx,y:cy-4,class:"pie-c1"});c1.textContent=Math.round(100*dn/Math.max(1,tot))+"%";svg.appendChild(c1);
+  const c2=svgEl("text",{x:cx,y:cy+16,class:"pie-c2"});c2.textContent="ทำแล้ว";svg.appendChild(c2);
+  fig.appendChild(svg);
+  const leg=el("div","pie-leg");[["0%",0.12],["50%",0.56],["100%",1]].forEach(([t,o])=>{const k=el("span");const sw=el("i");sw.style.opacity=o;k.appendChild(sw);k.append(t);leg.appendChild(k)});fig.appendChild(leg);
+  wrap.appendChild(fig);
+  const det=el("div","pie-det boing");det.style.setProperty("--d",".35s");wrap.appendChild(det);box.appendChild(wrap);
+  function showDet(x){det.innerHTML="";det.appendChild(el("div","pd-lec",x.lec));det.appendChild(el("h3",null,x.title));
+    const pct=x.total?Math.round(100*x.done/x.total):0,acc=x.done?Math.round(100*x.ok/x.done):null;
+    const bar=el("div","pd-bar");const i1=el("i","ok");i1.style.width=(100*x.ok/Math.max(1,x.total))+"%";const i2=el("i","bad");i2.style.width=(100*x.bad/Math.max(1,x.total))+"%";bar.appendChild(i1);bar.appendChild(i2);det.appendChild(bar);
+    const ul=el("ul","pd-list");(x.lab?[["ดูเฉลยแล้ว",x.done+" / "+x.total+" station ("+pct+"%)"],["ยังไม่ดู",(x.total-x.done)+" station"]]:[["ทำแล้ว",x.done+" / "+x.total+" ข้อ ("+pct+"%)"],["ถูก",x.ok+" ข้อ"+(acc!=null?" · "+acc+"% ของที่ทำ":"")],["ผิด",x.bad+" ข้อ"],["ยังไม่ทำ",(x.total-x.done)+" ข้อ"]]).forEach(([k,v])=>{const li=el("li");li.appendChild(el("span",null,k));li.appendChild(el("b",null,v));ul.appendChild(li)});det.appendChild(ul);
+    const acts=el("div","pd-acts");const go=el("a","btn pd-go",x.done&&x.done<x.total?"ทำ "+x.lec+" ต่อ":x.done===x.total?"ทวน "+x.lec+" อีกรอบ":"เริ่มทำ "+x.lec);go.href="#"+x.id;
+    go.onclick=()=>{if(x.done&&x.done<x.total)st.filter="todo";else st.filter="all"};acts.appendChild(go);
+    if(x.bad){const rb=el("button","btn","ทำข้อที่เคยผิดของ "+x.lec+" ("+x.bad+")");rb.type="button";rb.onclick=()=>{const s=SETS[x.id];startRetry(s.qs.filter(q=>everWrong(s,q)).map(q=>[s.id,q[0]]))};acts.appendChild(rb)}
+    det.appendChild(acts)}
+  const first=S.find(z=>z.id===homeSel)||S.find(z=>z.done<z.total)||S[0];if(first){HSEL[kind]=homeSel=first.id;showDet(first);paths[first.id]&&paths[first.id].classList.add("sel")}
+  const grid=el("div","lec-grid");S.forEach((x,k)=>{const b=el("button","lec-cell boing");b.style.setProperty("--d",(k*0.13).toFixed(2)+"s");b.type="button";const pct=x.total?x.done/x.total:0;b.style.setProperty("--p",pct.toFixed(2));if(pct>0.5)b.style.color="#fff";
+    b.appendChild(el("b",null,x.lec));b.appendChild(el("span",null,x.done+"/"+x.total));b.onclick=()=>{HSEL[kind]=homeSel=x.id;showDet(x);svg.querySelectorAll(".slice").forEach(s=>s.classList.toggle("sel",s===paths[x.id]));det.scrollIntoView({block:"nearest",behavior:"smooth"})};grid.appendChild(b)});
+  box.appendChild(grid);root.appendChild(box)}
+
+/* ===== Fun extras: neuron pet · badge book · combo · profile card ===== */
+const FUN={combo:0,sound:true};
+try{FUN.sound=localStorage.getItem("lubdub-sound")!=="off"}catch(e){}
+function allEvents(){const ev=[];Object.keys(PS).forEach(sid=>{const s=SETS[sid];if(!s||!PS[sid].a)return;const ix=qix(s);
+  Object.keys(PS[sid].a).forEach(k=>{const e=PS[sid].a[k];if(!e||e[0]==null)return;const q=ix.byQ[k];if(!q)return;
+    const c=(s.k==="mcq"&&q[2]&&q[2].length&&q[3])?valOf(s,q,e)===q[3]:null;ev.push({t:e[1],c,sid})})});return ev.sort((a,b)=>a.t-b.t)}
+function lastActive(){let m=0;Object.values(PS).forEach(P=>Object.values(P.a||{}).forEach(e=>{if(e&&e[0]!=null&&e[1]>m)m=e[1]}));return m}
+/* ---- daily quests (reset เที่ยงคืนเวลาไทย) + streak ---- */
+const BKK=t=>new Date(t+7*36e5).toISOString().slice(0,10);
+const QXP=20;
+const QPOOL=[
+ {id:"n15",ic:"📝",t:"ตอบให้ครบ 15 ข้อ",g:15,f:E=>E.length},
+ {id:"ok10",ic:"🎯",t:"ตอบถูก 10 ข้อ",g:10,f:E=>E.filter(x=>x.c===true).length},
+ {id:"past8",ic:"📜",t:"ทำข้อสอบเก่า 8 ข้อ",g:8,f:E=>E.filter(x=>PASTORD.some(p=>p[0]===x.sid)).length},
+ {id:"lab5",ic:"🗂️",t:"ดูเฉลยบัตรคำถาม SAQ 5 ข้อ",g:5,f:E=>E.filter(x=>SETS[x.sid]&&SETS[x.sid].k==="lab").length},
+ {id:"run5",ic:"🏹",t:"ตอบถูกติดกัน 5 ข้อ",g:5,f:E=>{let r=0,b=0;E.forEach(x=>{if(x.c===true){r++;b=Math.max(b,r)}else if(x.c===false)r=0});return b}},
+ {id:"sets3",ic:"🧭",t:"ทำข้อสอบ 3 ชุดที่ต่างกัน",g:3,f:E=>new Set(E.map(x=>x.sid)).size},
+ {id:"fm10",ic:"🩺",t:"ทำ Formative / TBL / Exercise 10 ข้อ",g:10,f:E=>E.filter(x=>SETS[x.sid]&&["form","tbl","ex"].includes(SETS[x.sid].typ)).length}];
+function dayQuests(day){let h=7;for(const ch of day)h=(h*31+ch.charCodeAt(0))>>>0;const p=QPOOL.slice(),out=[];while(out.length<3){h=(Math.imul(h,1103515245)+12345)>>>0;out.push(p.splice((h>>>8)%p.length,1)[0])}return out}
+let QS_=null,QS_k="";
+function questState(){const ev=allEvents();const key=ev.length+":"+(ev.length?ev[ev.length-1].t:0)+":"+BKK(Date.now());if(QS_&&QS_k===key)return QS_;
+  const real=ev.filter(x=>x.t>1e12),by={};real.forEach(x=>{const d=BKK(x.t);(by[d]=by[d]||[]).push(x)});
+  let bonus=0,full=0;Object.keys(by).forEach(d=>{let n=0;dayQuests(d).forEach(q=>{if(q.f(by[d])>=q.g)n++});bonus+=n*QXP+(n===3?QXP:0);if(n===3)full++});
+  const today=BKK(Date.now());const tq=dayQuests(today).map(q=>{const cur=Math.min(q.g,q.f(by[today]||[]));return{id:q.id,ic:q.ic,t:q.t,g:q.g,cur,done:cur>=q.g}});
+  const step=k=>new Date(Date.parse(k+"T00:00:00Z")-864e5).toISOString().slice(0,10);let k=today,streak=0;if(!by[k])k=step(k);while(by[k]){streak++;k=step(k)}
+  const days=Object.keys(by).sort();let bs=0,run=0,prev=null;days.forEach(d=>{run=(prev&&step(d)===prev)?run+1:1;bs=Math.max(bs,run);prev=d});
+  let r=0,br=0;ev.forEach(x=>{if(x.c===true){r++;br=Math.max(br,r)}else if(x.c===false)r=0});
+  QS_={bonus,full,today:tq,streak,bestStreak:bs,bestCombo:br,day:today};QS_k=key;return QS_}
+function questCheck(){const q=questState();const n=q.today.filter(x=>x.done).length;const K="lubdub-q-"+q.day;let old=null;try{old=localStorage.getItem(K)}catch(e){}
+  try{localStorage.setItem(K,String(n))}catch(e){}if(old==null||+old>=n)return;
+  q.today.filter(x=>x.done).slice(+old).forEach((x,i)=>setTimeout(()=>{const t=el("div","badgetoast qtoast");t.appendChild(el("span","bt-ic",x.ic));const w=el("div");w.appendChild(el("small",null,"ภารกิจวันนี้สำเร็จ +"+QXP+" XP"));w.appendChild(el("b",null,x.t));t.appendChild(w);document.body.appendChild(t);setTimeout(()=>t.remove(),3800)},300+i*900));
+  if(n===3)setTimeout(()=>{const t=el("div","badgetoast qtoast gold");t.appendChild(el("span","bt-ic","🏆"));const w=el("div");w.appendChild(el("small",null,"ครบ 3 ภารกิจ โบนัส +"+QXP+" XP"));w.appendChild(el("b",null,"เก่งมากเลยค่ะห์ พรุ่งนี้มาต่อนะครับส์"));t.appendChild(w);document.body.appendChild(t);confetti(innerWidth/2,90,40,true);setTimeout(()=>t.remove(),4200)},1400)}
+function questPanel(box){const q=questState();const p=el("div","quest boing");p.style.setProperty("--d","0s");
+  const hd=el("div","q-hd");hd.appendChild(el("b",null,"ภารกิจวันนี้"));const fl=el("span","q-fire"+(q.streak?" on":""),"🔥 "+q.streak+" วันติด");fl.title="สถิติสูงสุด "+q.bestStreak+" วัน";hd.appendChild(fl);p.appendChild(hd);
+  q.today.forEach(x=>{const r=el("div","q-row"+(x.done?" done":""));r.appendChild(el("span","q-ic",x.done?"✅":x.ic));const m=el("div","q-mid");m.appendChild(el("span",null,x.t));const bar=el("i");bar.style.setProperty("--p",(x.cur/x.g).toFixed(3));m.appendChild(bar);r.appendChild(m);r.appendChild(el("b",null,x.cur+"/"+x.g));p.appendChild(r)});
+  const n=q.today.filter(x=>x.done).length;p.appendChild(el("p","q-foot",(n===3?"ครบแล้ววันนี้ 🏆 ":"ภารกิจละ +"+QXP+" XP · ครบ 3 ข้อรับโบนัสอีก +"+QXP+" · ")+"รีเซ็ตเที่ยงคืนเวลาไทย · สถิติสตรีค "+q.bestStreak+" วัน · คอมโบสูงสุด x"+q.bestCombo));box.appendChild(p)}
+/* ---- badges (ชื่อแบบกลอนโบราณ) ---- */
+const BADGES=[
+ {id:"night",ic:"🦉",r:1,n:"นิศาไม่นิทรา",d:"ทำข้อสอบช่วงเที่ยงคืนถึงตีสี่ — ราตรีไม่ยอมหลับ",p:["ดึกดื่นเดือนลอยฟ้า","ยังเปิดตำรามิหลับใหล"]},
+ {id:"dawn",ic:"🌅",r:1,n:"อรุณรุ่งมุ่งตำรา",d:"ทำข้อสอบช่วงตีสี่ถึงเจ็ดโมงเช้า",p:["ไก่ขันยังมิทันสาง","ก็ตั้งต้นทางอ่านตำรา"]},
+ {id:"d3",ic:"🌿",r:1,n:"ไตรทิวามิร้างรา",d:"เข้ามาทำข้อสอบ 3 วันที่ต่างกัน",p:["สามวันมิห่างหาย","ใจมุ่งหมายมิร้างรา"]},
+ {id:"q100",ic:"📜",r:1,n:"ศตปุจฉาวิสัชนา",d:"ตอบครบ 100 ข้อ — ร้อยคำถามได้ไขความ",p:["ร้อยปุจฉาถาโถม","ใจมิโทรมตอบครบครัน"]},
+ {id:"five",ic:"🪷",r:1,n:"เบญจบทบรรจงร่าย",d:"ทำข้อสอบ 5 ชุดที่ต่างกัน อย่างน้อยชุดละข้อ",p:["ห้าบทบรรจงร่าย","ดุจบัวกรายห้ากลีบงาม"]},
+ {id:"grit",ic:"🥲",r:1,n:"แพ้ห้าคราใจมิคลอน",d:"ผิดติดกัน 5 ข้อ แต่ยังทำต่อ ใจไม่หวั่นไหว",p:["พลาดห้าคราอย่าท้อ","ใจยังพอสู้ต่อไป"]},
+ {id:"st3",ic:"🔥",r:1,n:"ไฟตำราสามราตรี",d:"สตรีค: เข้ามาทำข้อสอบติดกัน 3 วัน",p:["ไฟน้อยจุดสามคืน","ยังยั่งยืนมิมอดดับ"]},
+ {id:"c10",ic:"🏹",r:2,n:"ทศศรมิคลาดเป้า",d:"ตอบถูกติดกัน 10 ข้อ — ศรสิบดอกไม่พลาดเป้า",p:["น้าวศรสิบดอกแล่น","ทุกดอกแม่นมิคลาดเคลื่อน"]},
+ {id:"done1",ic:"📖",r:2,n:"จบบทครบกระบวนความ",d:"ทำข้อสอบครบทุกข้อในหนึ่งชุด",p:["อ่านจนจบกระบวน","ครบทุกถ้วนมิตกหล่น"]},
+ {id:"d7",ic:"🌳",r:2,n:"สัปตทิวาไม่ห่างตำรา",d:"เข้ามาทำข้อสอบ 7 วันที่ต่างกัน",p:["เจ็ดทิวาผ่านพ้น","ตำราล้นอยู่ข้างกาย"]},
+ {id:"q3",ic:"🏆",r:2,n:"ไตรภารกิจลุล่วง",d:"ทำภารกิจประจำวันครบทั้ง 3 ข้อในวันเดียว",p:["สามกิจคิดลุล่วง","ครบทั้งพวงในวันเดียว"]},
+ {id:"past1",ic:"🗝️",r:2,n:"ไขคัมภีร์เก่าจบเล่ม",d:"ทำข้อสอบเก่าครบทั้งรุ่นหนึ่งชุด",p:["คัมภีร์เก่ารุ่นพี่","ไขครบที่ทุกบรรทัด"]},
+ {id:"lab1",ic:"🔬",r:2,n:"ส่องครบทุกสถานี",d:"ดูเฉลยบัตรคำถามครบทุกข้อในหนึ่งชุด",p:["ส่องกล้องทุกสถานี","มิมีที่ใดลับตา"]},
+ {id:"c20",ic:"⚡",r:3,n:"วีสติศรทะลวงฟ้า",d:"ตอบถูกติดกัน 20 ข้อ",p:["ยี่สิบศรพุ่งแรง","ทะลวงแฝงฟ้าสะท้าน"]},
+ {id:"c30",ic:"🌠",r:3,n:"ไตรทศศรสะท้านพิภพ",d:"ตอบถูกติดกัน 30 ข้อ",p:["สามสิบศรเรียงรัด","พิภพสะบัดสะเทือนทั่ว"]},
+ {id:"ace",ic:"🗡️",r:3,n:"แม่นดั่งพระขรรค์",d:"จบข้อสอบหนึ่งชุดโดยถูก 90% ขึ้นไป",p:["คมพระขรรค์ฟาดฟัน","แม่นทุกวันเก้าในสิบ"]},
+ {id:"st7",ic:"☄️",r:3,n:"สัปตราตรีไฟมิมอด",d:"สตรีค: เข้ามาทำข้อสอบติดกัน 7 วัน",p:["เจ็ดราตรีไฟลุก","โชติช่วงทุกคืนมิมอด"]},
+ {id:"q500",ic:"🏯",r:3,n:"ปัญจศตปัญหาสิ้นสงสัย",d:"ตอบครบ 500 ข้อ",p:["ห้าร้อยปัญหาผ่าน","ดุจปราการสูงตระหง่าน"]},
+ {id:"lv7",ic:"✨",r:3,n:"ดาราจรัสฟ้า",d:"ขึ้นถึง Level 7",p:["ดาราจรัสแสง","เด่นแข่งฟ้าเหนือเมฆา"]},
+ {id:"all",ic:"👑",r:3,n:"สรรพคัมภีร์จบครบถ้วน",d:"ทำข้อสอบ MCQ ครบทุกชุดของวิชาใดวิชาหนึ่ง",p:["สรรพคัมภีร์จบสิ้น","ประหนึ่งปิ่นปักเกศา"]},
+];
+const TIER=["","ทองแดง","เงิน","ทอง"];
+function earned(){const ev=allEvents(),got=new Set();const real=ev.filter(x=>x.t>1e12);
+  real.forEach(x=>{const h=new Date(x.t).getHours();if(h<4)got.add("night");else if(h<7)got.add("dawn")});
+  let run=0,best=0,wrun=0;ev.forEach((x,i)=>{if(x.c===true){run++;best=Math.max(best,run)}else if(x.c===false){run=0}
+    if(x.c===false){wrun++}else if(x.c!=null){if(wrun>=5)got.add("grit");wrun=0}});if(wrun>=5&&false)got.add("grit");
+  if(best>=10)got.add("c10");if(best>=20)got.add("c20");
+  if(ev.length>=100)got.add("q100");if(ev.length>=500)got.add("q500");
+  const days=new Set(real.map(x=>new Date(x.t).toDateString()));if(days.size>=3)got.add("d3");if(days.size>=7)got.add("d7");
+  const L=lecStats();if(L.filter(x=>x.done>0).length>=5)got.add("five");const fin=L.filter(x=>x.total&&x.done===x.total);
+  if(fin.length)got.add("done1");if(fin.some(x=>x.ok/x.total>=0.9))got.add("ace");if(BLOCKS.some(b=>{const B=L.filter(x=>x.blk===b[0]);return B.length&&B.every(x=>x.total&&x.done===x.total)}))got.add("all");
+  if(xpLevel()>=7)got.add("lv7");
+  try{const q=questState();if(q.full)got.add("q3");if(q.bestStreak>=3)got.add("st3");if(q.bestStreak>=7)got.add("st7");if(q.bestCombo>=30)got.add("c30")}catch(e){}
+  try{if(setStats(PASTORD).some(x=>x.total&&x.done===x.total))got.add("past1");if(setStats(sets.filter(x=>x.k==="lab").map(x=>[x.id,x.id])).some(x=>x.total&&x.done===x.total))got.add("lab1")}catch(e){}
+  return got}
+function xpLevel(){const r=xpCalc();let i=0;while(i+1<LV.length&&r.x>=LV[i+1][0])i++;return i}
+let SEEN=null;try{SEEN=JSON.parse(localStorage.getItem("lubdub-badges-seen")||"null")}catch(e){}
+function checkBadges(quiet){const g=earned();if(SEEN==null||quiet){SEEN=[...g];try{localStorage.setItem("lubdub-badges-seen",JSON.stringify(SEEN))}catch(e){}return}
+  const fresh=[...g].filter(x=>!SEEN.includes(x));if(!fresh.length)return;SEEN=[...new Set([...SEEN,...g])];try{localStorage.setItem("lubdub-badges-seen",JSON.stringify(SEEN))}catch(e){}
+  fresh.forEach((id,k)=>{const b=BADGES.find(x=>x.id===id);if(!b)return;setTimeout(()=>{const t=el("div","badgetoast");t.appendChild(el("span","bt-ic",b.ic));const w=el("div");w.appendChild(el("small",null,"ได้รับเหรียญใหม่"));w.appendChild(el("b",null,b.n));t.appendChild(w);t.onclick=()=>{location.hash="badges"};document.body.appendChild(t);setTimeout(()=>t.remove(),4200)},k*900+300)})}
+function badgePage(list){const g=earned();const box=el("div","bdg");
+  const cnt=[1,2,3].map(t=>BADGES.filter(b=>b.r===t&&g.has(b.id)).length+"/"+BADGES.filter(b=>b.r===t).length);
+  box.appendChild(el("p","home-intro","เหรียญได้มาจากพฤติกรรมแปลก ๆ ระหว่างทำข้อสอบ ได้แล้ว "+g.size+" / "+BADGES.length+" เหรียญ · ทองแดง "+cnt[0]+" · เงิน "+cnt[1]+" · ทอง "+cnt[2]+" · แตะเหรียญเพื่ออ่านกลอนประจำเหรียญ"));
+  const grid=el("div","bdg-grid");BADGES.forEach(b=>{const has=g.has(b.id);const c=el("button","bdg-card t"+b.r+(has?" on":""));c.type="button";c.appendChild(el("div","bdg-ic",has?b.ic:"🔒"));const t=el("div");const nm=el("b",null,b.n);t.appendChild(nm);t.appendChild(el("span","bdg-tier","เหรียญ"+TIER[b.r]));t.appendChild(el("p",null,b.d));c.appendChild(t);c.onclick=()=>badgePop(b,has);grid.appendChild(c)});
+  profEditor(box);box.appendChild(grid);list.appendChild(box)}
+function badgePop(b,has){const m=el("div","pcmodal");const w=el("div","bpop t"+b.r+(has?" on":""));w.appendChild(el("div","bp-ic",has?b.ic:"🔒"));w.appendChild(el("span","bdg-tier","เหรียญ"+TIER[b.r]));w.appendChild(el("h3",null,b.n));
+  const po=el("div","bp-poem");b.p.forEach(l=>po.appendChild(el("span",null,l)));w.appendChild(po);w.appendChild(el("p",null,(has?"ได้รับแล้ว · ":"ยังไม่ได้ · ")+b.d));
+  const cl=el("button","btn","ปิด");cl.type="button";w.appendChild(cl);m.appendChild(w);document.body.appendChild(m);cl.onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};if(has){const r=w.getBoundingClientRect();confetti(r.left+r.width/2,r.top+60,b.r*12,b.r===3)}}
+/* ---- combo + confetti + sound ---- */
+let AC=null;function ding(n){if(!FUN.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";
+  o.frequency.value=520*Math.pow(1.06,Math.min(n,16));g.gain.setValueAtTime(0.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.18,AC.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.35);
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.4)}catch(e){}}
+function confetti(x,y,n,gold){const C=gold?["#f2c14e","#ffd86b","#e0a92a","#fff1b0","#d4a017"]:["#b0304a","#e07a5f","#14794a","#c48a3a","#7b3b8c","#c0392b"];for(let i=0;i<n;i++){const p=el("i","cf");p.style.left=x+"px";p.style.top=y+"px";p.style.background=C[i%C.length];
+  const a=Math.random()*Math.PI*2,v=60+Math.random()*120;p.style.setProperty("--dx",(Math.cos(a)*v).toFixed(0)+"px");p.style.setProperty("--dy",(Math.sin(a)*v-80).toFixed(0)+"px");p.style.setProperty("--r",(Math.random()*720-360).toFixed(0)+"deg");document.body.appendChild(p);setTimeout(()=>p.remove(),1300)}}
+FUN.best=0;try{FUN.best=+localStorage.getItem("lubdub-bestcombo")||0}catch(e){}
+function chord(){if(!FUN.sound)return;[0,4,7,12].forEach((k,i)=>setTimeout(()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=523*Math.pow(2,k/12);g.gain.setValueAtTime(0.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.14,AC.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.5);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.55)}catch(e){}},i*90))}
+function onAnswer(ok,btn){if(ok===null)return;if(!ok){if(FUN.combo>=5){const t=el("div","combo lost","คอมโบ x"+FUN.combo+" จบแล้ว ไม่เป็นไรนะคร้าฟ");const r=btn.getBoundingClientRect();t.style.left=(r.left+r.width/2)+"px";t.style.top=(r.top)+"px";document.body.appendChild(t);setTimeout(()=>t.remove(),1300)}FUN.combo=0;return}
+  FUN.combo++;const r=btn.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const c=FUN.combo;
+  let rec=false;try{const hb=questState().bestCombo;if(hb>FUN.best)FUN.best=hb}catch(e){}if(c>FUN.best){FUN.best=c;rec=c>=5;try{localStorage.setItem("lubdub-bestcombo",String(c))}catch(e){}}
+  if(c%10===0)chord();else ding(c);
+  if(c>=3){const t=el("div","combo"+(c>=20?" rainbow":c>=10?" big":""),"x"+c+" COMBO"+(c>=10?"!!!":c>=5?"!!":"!"));t.style.left=x+"px";t.style.top=y+"px";if(rec){t.appendChild(el("small",null,"สถิติใหม่ค่ะห์ !"))}document.body.appendChild(t);setTimeout(()=>t.remove(),1200);
+    confetti(x,y,Math.min(10+c*2,46),c>=10);
+    if(c>=5&&c%5===0){document.body.classList.remove("shake");void document.body.offsetWidth;document.body.classList.add("shake");setTimeout(()=>document.body.classList.remove("shake"),450)}
+    if(c>=10&&c%10===0){confetti(innerWidth*0.2,innerHeight*0.25,30,true);confetti(innerWidth*0.8,innerHeight*0.25,30,true)}}}
+/* ---- neuron pet ---- */
+function petStage(l){return l>=14?6:l>=10?5:l>=7?4:l>=5?3:l>=3?2:l>=1?1:0}
+function petMood(){const la=lastActive();if(!la||la<1e12)return"happy";const d=(Date.now()-la)/864e5;return d<1.5?"happy":d<3?"meh":"sulk"}
+function drawPet(c,stage,mood,blink){const g=c.getContext("2d");g.clearRect(0,0,32,32);const P=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  const body=stage>=6?"#f2c14e":"#f4a6c6",dk=stage>=6?"#c48a1a":"#d9749f",den="#d9749f";
+  if(stage>=1){P(9,10,2,2,den);P(7,8,2,2,den);P(21,10,2,2,den);P(23,8,2,2,den);P(15,6,2,3,den)}
+  if(stage>=4){P(5,6,2,2,den);P(9,5,2,2,den);P(25,6,2,2,den);P(21,5,2,2,den);P(13,4,2,2,den);P(17,4,2,2,den);P(3,8,2,2,den);P(27,8,2,2,den)}
+  if(stage>=2){P(15,21,2,8,dk)}if(stage>=3){P(14,22,4,2,"#fff");P(14,26,4,2,"#fff")}if(stage>=2){P(13,29,2,2,dk);P(17,29,2,2,dk)}
+  P(11,10,10,11,body);P(10,12,12,7,body);P(12,9,8,1,body);
+  if(blink){P(13,14,2,1,"#1d2033");P(18,14,2,1,"#1d2033")}else{P(13,13,2,2,"#1d2033");P(18,13,2,2,"#1d2033");P(13,13,1,1,"#fff");P(18,13,1,1,"#fff")}
+  if(mood==="happy"){P(14,17,4,1,"#1d2033");P(13,16,1,1,"#1d2033");P(18,16,1,1,"#1d2033");P(11,15,2,1,"#ff8fab");P(19,15,2,1,"#ff8fab")}
+  else if(mood==="meh"){P(14,17,4,1,"#1d2033")}else{P(14,17,4,1,"#1d2033");P(13,18,1,1,"#1d2033");P(18,18,1,1,"#1d2033");P(12,11,3,1,"#1d2033");P(18,11,3,1,"#1d2033")}
+  if(stage>=5){P(4,3,1,1,"#ffe066");P(27,2,1,1,"#ffe066");P(28,14,1,1,"#ffe066");P(2,16,1,1,"#ffe066")}
+  if(stage>=6){P(12,5,8,2,"#f2c14e");P(12,3,2,2,"#f2c14e");P(15,2,2,3,"#f2c14e");P(18,3,2,2,"#f2c14e");P(15,5,2,1,"#c0392b")}}
+const PETNAME=["หัวใจจิ๋ว","หัวใจฝึกเต้น","หัวใจมีจังหวะ","หัวใจ sinus rhythm","หัวใจนักวิ่ง","หัวใจเปล่งแสง","หัวใจทองคำ"];
+const PETLINE={happy:["วันนี้สมองสดใสมากเลย","ตอบอีกสักข้อไหม","ขอบคุณที่มาเลี้ยงนะ","synapse ฉันแข็งแรงขึ้นแล้ว","เก็บ XP ให้ฉันโตอีกนิดนะ"],meh:["คิดถึงนิดหน่อยนะ","ไม่ได้เจอกันตั้งวันกว่า","มาทำข้อสอบด้วยกันหน่อย"],sulk:["งอนแล้วนะ หายไปไหนมา","dendrite ฉันเริ่มเหี่ยวแล้ว","ไม่มาหลายวัน ฉันเหงานะ"]};
+function petInit(){const w=el("div","pet");w.setAttribute("aria-label","สัตว์เลี้ยง neuron · แตะเพื่อวาร์ปขึ้นบนสุด");const c=document.createElement("canvas");c.width=32;c.height=32;c.className="pet-cv";w.appendChild(c);
+  const bub=el("div","pet-bub");w.appendChild(bub);document.body.appendChild(w);let taps=0;
+  const hint=el("div","pet-hint","⬆ แตะฉันเพื่อวาร์ปขึ้นบนสุด");w.appendChild(hint);
+  const onSc=()=>{hint.classList.toggle("on",window.scrollY>400&&!bub.classList.contains("on"))};window.addEventListener("scroll",onSc,{passive:true});onSc();
+  const upd=(bl)=>{const l=xpLevel(),st=petStage(l),m=petMood();drawPet(c,st,m,bl);w.dataset.mood=m;w.title=PETNAME[st]};
+  const blink=()=>{upd(true);setTimeout(()=>upd(false),160);setTimeout(blink,2600+Math.random()*3200)};setTimeout(blink,2000);
+  w.onclick=()=>{const l=xpLevel(),st=petStage(l),m=petMood();let L=PETLINE[m].slice();try{const q=questState();if(q.streak>=2)L.push("ไฟ 🔥 "+q.streak+" วันติดแล้ว ห้ามดับนะ");const left=q.today.filter(x=>!x.done);if(left.length)L.push("ภารกิจวันนี้เหลือ "+left.length+" ข้อ: "+left[0].t);else L.push("ภารกิจวันนี้ครบแล้ว เก่งที่สุดเลย")}catch(e){}
+    taps++;if(taps%5===0)L=["อย่าจิ้มบ่อยสิ จั๊กจี้ 🤭"];bub.textContent=PETNAME[st]+": "+L[Math.floor(Math.random()*L.length)];bub.classList.add("on");clearTimeout(w._t);w._t=setTimeout(()=>bub.classList.remove("on"),3200);
+    w.classList.remove("hop");void w.offsetWidth;w.classList.add("hop");const h=el("i","pet-heart","💗");w.appendChild(h);setTimeout(()=>h.remove(),900);ding(4);
+    if(window.scrollY>150){const fx=el("div","tp-flash");document.body.appendChild(fx);w.classList.add("tp");confetti(innerWidth-50,innerHeight-50,14,true);
+      setTimeout(()=>{window.scrollTo({top:0,behavior:"instant"});bub.textContent="วาร์ปขึ้นบนสุดแล้วค่ะห์ ✨";bub.classList.add("on")},180);setTimeout(()=>{w.classList.remove("tp");fx.remove()},650)}};
+  upd(false);petInit.upd=()=>upd(false);setInterval(()=>upd(false),60000)}
+/* ---- profile card ---- */
+/* ---- per-user profile (name on card) ---- */
+const PROF={data:{},owner:false,claudeName:"",ready:false,user:null};
+try{PROF.data=JSON.parse(localStorage.getItem("lubdub-profile")||"{}")||{}}catch(e){}
+function profSaveLocal(){try{localStorage.setItem("lubdub-profile",JSON.stringify(PROF.data))}catch(e){}}
+function profGet(ov){const d=ov||PROF.data||{};const own=PROF.owner;
+  return{name:d.name||(own?"ภฟ กุลธวัช":(PROF.claudeName||"ผู้เล่น")),tag:(d.t||ov)&&d.tag!=null?d.tag:(own?"INFJ · โสด":""),av:d.av!=null?d.av:(own?0:1)}}
+function meBadge(){const b=$("mebadge");if(!b)return;if(!PROF.data.locked){b.hidden=true;return}const p=profGet();b.innerHTML="";const cv=avFace(p.av);cv.className="me-av";b.appendChild(cv);const t=el("div","me-tx");t.appendChild(el("b",null,p.name));if(p.tag)t.appendChild(el("span",null,p.tag));b.appendChild(t);b.hidden=false}
+async function profSave(v){PROF.data={...v,t:Date.now()};profSaveLocal();meBadge();try{if(cloud.coll)await cloud.coll.doc("profile").set(PROF.data)}catch(e){}}
+function profEditor(box){const pr=profGet();const f=el("div","prof-ed");
+  if(PROF.data.locked){const r=el("div","pd-acts");const mk=el("button","btn pd-go","สร้างการ์ดโปรไฟล์");mk.type="button";mk.onclick=()=>profileCard();r.appendChild(mk);box.appendChild(r);return}
+  f.appendChild(el("h3",null,"การ์ดโปรไฟล์ของคุณ"));
+  const r1=el("label","pe-row");r1.appendChild(el("span",null,"ชื่อบนการ์ด"));const nm=document.createElement("input");nm.maxLength=28;nm.value=pr.name;r1.appendChild(nm);f.appendChild(r1);
+  const r2=el("label","pe-row");r2.appendChild(el("span",null,"ข้อความใต้ชื่อ"));const tg=document.createElement("input");tg.maxLength=32;tg.value=pr.tag;tg.placeholder="เช่น INFJ · สายชง";r2.appendChild(tg);f.appendChild(r2);
+  f.appendChild(el("span","pe-lab","ตัวละคร"));const avs=el("div","pe-avs");let cur=pr.av;
+  TEAM.forEach((m,k)=>{const b=el("button","pe-av"+(k===cur?" on":""));b.type="button";b.title=m.n;const cv=face(m);cv.className="pe-cv";b.appendChild(cv);b.onclick=()=>{cur=k;avs.querySelectorAll(".pe-av").forEach((x,i)=>x.classList.toggle("on",i===k))};avs.appendChild(b)});f.appendChild(avs);
+  const row=el("div","pd-acts");const mk=el("button","btn","ดูตัวอย่างการ์ด");mk.type="button";const sv=el("button","btn pd-go","บันทึก (แก้ภายหลังไม่ได้)");sv.type="button";row.appendChild(mk);row.appendChild(sv);f.appendChild(row);
+  const ok=el("span","pe-warn","บันทึกแล้วจะล็อกถาวร ชื่อและตัวละครจะไปอยู่มุมขวาบน");f.appendChild(ok);
+  const cur_=()=>({name:nm.value.trim(),tag:tg.value.trim(),av:cur});let arm=false;
+  mk.onclick=()=>profileCard(cur_());
+  sv.onclick=async()=>{if(!nm.value.trim()){ok.textContent="ใส่ชื่อก่อนนะ";nm.focus();return}
+    if(!arm){arm=true;sv.textContent="ยืนยันบันทึก — กดอีกครั้ง";ok.textContent="แน่ใจไหม? หลังกดยืนยันจะแก้ชื่อ ข้อความ และตัวละครไม่ได้อีก";setTimeout(()=>{if(arm){arm=false;sv.textContent="บันทึก (แก้ภายหลังไม่ได้)"}},6000);return}
+    await profSave({...cur_(),locked:true});render(true);window.scrollTo({top:0,behavior:"smooth"})};box.appendChild(f)}
+async function profileCard(ov){const W=1080,H=1920;const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  try{await document.fonts.load('700 80px "Sarabun"');await document.fonts.load('400 40px "Sarabun"')}catch(e){}
+  const pr=profGet(ov);const F=(w,s)=>w+" "+s+'px "Sarabun","Thonburi","Leelawadee UI",sans-serif';const cx=W/2;
+  const CT=(txt,font,col,y,maxW,size)=>{const tw=1400,th=Math.ceil(size*1.7);const t=document.createElement("canvas");t.width=tw;t.height=th;const q=t.getContext("2d");
+    q.font=font;q.fillStyle=col;q.textAlign="left";q.textBaseline="top";q.fillText(txt,20,Math.round(size*0.25));
+    const d=q.getImageData(0,0,tw,th).data;let x0=tw,x1=-1;for(let x=0;x<tw;x++){for(let yy=0;yy<th;yy++){if(d[(yy*tw+x)*4+3]>8){if(x<x0)x0=x;x1=x;break}}}
+    if(x1<0)return;let w=x1-x0+1,sc=1;if(maxW&&w>maxW)sc=maxW/w;g.imageSmoothingEnabled=true;g.drawImage(t,x0,0,w,th,cx-w*sc/2,y-Math.round(size*0.25)*sc,w*sc,th*sc);g.imageSmoothingEnabled=false};
+  const grd=g.createLinearGradient(0,0,0,H);grd.addColorStop(0,"#1d2b64");grd.addColorStop(1,"#6b3a8c");g.fillStyle=grd;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(255,255,255,.07)";for(let i=0;i<46;i++){g.fillRect((i*137+29)%W,(i*311+53)%H,6,6)}
+  const cw=880,ch=1600,cxl=(W-cw)/2,cyt=(H-ch)/2;const lv_=xpLevel(),[fa,fb]=LVBG[lv_]||LVBG[0];const fg=g.createLinearGradient(cxl,cyt,cxl+cw,cyt+ch);fg.addColorStop(0,fa);fg.addColorStop(1,fb);g.fillStyle=fg;g.beginPath();if(g.roundRect)g.roundRect(cxl-18,cyt-18,cw+36,ch+36,52);else g.rect(cxl-18,cyt-18,cw+36,ch+36);g.fill();
+  if(lv_>=10){g.fillStyle="rgba(255,255,255,.85)";[[cxl-6,cyt+120],[cxl+cw-6,cyt+260],[cxl-6,cyt+ch-300],[cxl+cw-6,cyt+ch-140]].forEach(([x,y])=>{g.fillRect(x,y,12,12);g.fillRect(x-6,y+3,24,6);g.fillRect(x+3,y-6,6,24)})}
+  let lvImg=null;try{const sv=lvIcon(lv_,128).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ');lvImg=new Image();lvImg.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv);await lvImg.decode()}catch(e){lvImg=null}
+  g.fillStyle="#f6f3fb";g.beginPath();if(g.roundRect)g.roundRect(cxl,cyt,cw,ch,40);else g.rect(cxl,cyt,cw,ch);g.fill();
+  g.textAlign="center";g.textBaseline="top";g.imageSmoothingEnabled=false;
+  const r=xpCalc(),l=xpLevel(),gb=[...earned()];const ics=BADGES.filter(b=>gb.includes(b.id)).map(b=>b.ic).slice(0,8).join(" ");
+  const pc=document.createElement("canvas");pc.width=32;pc.height=32;drawPet(pc,petStage(l),"happy");
+  const items=[
+    {h:300,draw:y=>{const a=avFace(pr.av);g.drawImage(a,cx-150,y,300,300)}},{gap:40},
+    {h:96,draw:y=>CT(pr.name,F("700",84),"#1d2033",y,cw-80,84)},
+    ...(pr.tag?[{gap:12},{h:52,draw:y=>CT(pr.tag,F("500",46),"#6b3a8c",y,cw-80,46)}]:[]),{gap:50},
+    ...(lvImg?[{h:120,draw:y=>{g.imageSmoothingEnabled=true;g.drawImage(lvImg,cx-60,y,120,120);g.imageSmoothingEnabled=false}},{gap:8}]:[]),
+    {h:140,draw:y=>CT("Lv "+l,F("700",130),"#b0304a",y,0,130)},{gap:10},
+    {h:62,draw:y=>CT(LV[l][1],F("600",54),"#1d2033",y,0,54)},{gap:14},
+    {h:46,draw:y=>CT(r.x.toLocaleString()+" XP · ทำแล้ว "+(r.ok+r.bad)+" ข้อ · ถูก "+r.ok,F("400",40),"#555",y,cw-80,40)},{gap:50},
+    ...(()=>{try{const q=questState();return[{h:46,draw:y=>CT("🔥 สตรีคสูงสุด "+q.bestStreak+" วัน · คอมโบสูงสุด x"+Math.max(q.bestCombo,FUN.best||0),F("500",40),"#c0392b",y,cw-80,40)},{gap:40}]}catch(e){return[]}})(),
+    {h:150,draw:y=>{g.drawImage(pc,cx-75,y,150,150)}},{gap:10},
+    {h:42,draw:y=>CT("สัตว์เลี้ยง: "+PETNAME[petStage(l)],F("500",36),"#7b3b8c",y,cw-80,36)},{gap:46},
+    {h:52,draw:y=>CT("เหรียญ "+gb.length+" / "+BADGES.length,F("600",44),"#1d2033",y,0,44)},{gap:16},
+    {h:72,draw:y=>CT(ics||"ยังไม่มีเหรียญ — สู้ ๆ",F("400",ics?62:40),"#1d2033",y,cw-80,ics?62:40)}];
+  const tot=items.reduce((a,x)=>a+(x.h||x.gap||0),0);let y=cyt+(ch-90-tot)/2;items.forEach(x=>{if(x.draw)x.draw(y);y+=x.h||x.gap||0});
+  CT("LubDub · RA61 ปี 2 เทอม 2",F("400",32),"#888",cyt+ch-80,cw-80,32);
+  const blob=await new Promise(res=>c.toBlob(res,"image/png"));const url=URL.createObjectURL(blob);
+  const m=el("div","pcmodal");const inner=el("div","pc-in");const img=document.createElement("img");img.src=url;img.alt="การ์ดโปรไฟล์";inner.appendChild(img);
+  const row=el("div","pd-acts");const ig=el("button","btn ig-btn","📸 แชร์ลง IG Story");ig.type="button";const sv=el("button","btn pd-go","บันทึกรูป");sv.type="button";const cl=el("button","btn","ปิด");cl.type="button";row.appendChild(ig);row.appendChild(sv);row.appendChild(cl);inner.appendChild(row);const igt=el("p","pc-tip");igt.hidden=true;inner.appendChild(igt);
+  inner.appendChild(el("p","pc-tip","ถ้าปุ่มบันทึกใช้ไม่ได้ กดค้างที่รูปแล้วเลือกบันทึกรูปภาพ"));m.appendChild(inner);document.body.appendChild(m);
+  cl.onclick=()=>{m.remove();URL.revokeObjectURL(url)};m.onclick=e=>{if(e.target===m)cl.onclick()};
+  ig.onclick=async()=>{const f=new File([blob],"LubDub-story-Lv"+l+".png",{type:"image/png"});const diag=[];
+    igt.hidden=false;igt.innerHTML="";
+    try{if(navigator.share){if(!navigator.canShare||navigator.canShare({files:[f]})){await navigator.share({files:[f]});igt.textContent="เลือก Instagram → Story ได้เลยค่ะห์";return}else diag.push("canShare=no")}else diag.push("share=none")}catch(e){if(e&&e.name==="AbortError")return;diag.push("share:"+(e&&e.name||"err"))}
+    try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);igt.appendChild(el("b",null,"คัดลอกรูปการ์ดแล้ว ✨ "));igt.append("เปิด Instagram → Story → แตะหน้าจอให้ขึ้นช่องพิมพ์ แล้วกดค้าง → วาง (Paste) รูปจะขึ้นเป็นสติกเกอร์ ขยายให้เต็มจอได้");const a=document.createElement("a");a.href="instagram://story-camera";a.textContent=" · เปิด IG Story";a.className="ig-link";igt.appendChild(a);return}else diag.push("clip=none")}catch(e){diag.push("clip:"+(e&&e.name||"err"))}
+    try{const dl=await window.claude.use("downloads");if(dl){await dl.save({filename:"LubDub-story-Lv"+l+".png",data:blob});igt.appendChild(el("b",null,"ส่งรูปให้แอปแล้ว "));igt.append("ถ้ามีเมนูแชร์ของ iPad ขึ้นมา เลือก Instagram → Story ได้เลย · ถ้าขึ้นแค่บันทึก ให้บันทึกแล้วเปิด IG Story เลือกรูปล่าสุด");const a=document.createElement("a");a.href="instagram://story-camera";a.textContent=" · เปิด IG Story";a.className="ig-link";igt.appendChild(a);igt.appendChild(el("small",null," [รหัส: "+diag.join(", ")+", dl=ok]"));return}else diag.push("dl=none")}catch(e){if(e&&(e.code||e.name))diag.push("dl:"+(e.code||e.name))}
+    igt.appendChild(el("b",null,"หน้านี้ถูกจำกัดสิทธิ์การแชร์/คัดลอกรูป "));igt.append("ทางที่เหลือ: กดค้างที่รูปการ์ด → แชร์… → Instagram (ถ้าเมนูกดค้างไม่ขึ้น ให้เปิดลิงก์หน้านี้ใน Safari แทนแอป)");igt.appendChild(el("small",null," [รหัส: "+diag.join(", ")+"]"));img.classList.add("pulse-img");setTimeout(()=>img.classList.remove("pulse-img"),2400)};
+  sv.onclick=async()=>{try{const dl=await window.claude.use("downloads");if(!dl)throw 0;await dl.save({filename:"LubDub-profile-Lv"+l+".png",data:blob})}catch(e){sv.textContent="กดค้างที่รูปเพื่อบันทึก";sv.disabled=true}}}
+
+/* ---- per-level icons (SVG, 64×64) ---- */
+const LVBG=[["#ffd6e7","#f4a6c6"],["#ffd6e7","#e98bb5"],["#f6d4ff","#c58be6"],["#e9dcff","#a68bea"],["#dcd9ff","#8b8bea"],["#d6e6ff","#6d9be8"],["#d1f0ff","#4fb3e0"],["#ccf5ec","#36b39a"],["#d7f7d0","#56b34a"],["#fff1c7","#e0b33a"],["#ffe2c7","#e0873a"],["#ffd6d1","#e05a4a"],["#ffd1e8","#c93b8a"],["#e6d1ff","#7b3bc9"],["#fff3b0","#d4a017"],["#d9f2ff","#2f80c9"],["#e3f7e0","#2e9b5a"],["#fff0d6","#d98324"],["#ffe0e6","#d43f5e"],["#eef0ff","#5560c8"],["#e0fbff","#1aa3b8"],["#f0e6ff","#6a3fc4"],["#e8ffe8","#3aa84c"],["#4a3a8e","#140c33"]];
+const LVART=[
+ '<circle cx="32" cy="34" r="15" fill="#fff" stroke="#c2185b" stroke-width="3"/><circle cx="32" cy="34" r="6" fill="#c2185b"/><circle cx="26" cy="27" r="2" fill="#f8bbd0"/>',
+ '<circle cx="32" cy="38" r="10" fill="#fff" stroke="#ad1457" stroke-width="3"/><circle cx="32" cy="38" r="4" fill="#ad1457"/><path d="M26 31 18 20M18 20 12 21M18 20 17 13M38 31 46 20M46 20 52 21M46 20 47 13M32 28 32 14M32 14 27 9M32 14 37 9" stroke="#ad1457" stroke-width="3" stroke-linecap="round" fill="none"/>',
+ '<circle cx="24" cy="30" r="11" fill="#fff" stroke="#7b1fa2" stroke-width="3"/><circle cx="24" cy="30" r="4" fill="#7b1fa2"/><path d="M33 26 42 30 33 34Z" fill="#7b1fa2"/><path d="M42 30H56" stroke="#7b1fa2" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="30" r="3" fill="#ffeb3b"/>',
+ '<path d="M6 32H58" stroke="#4527a0" stroke-width="3"/><rect x="9" y="25" width="16" height="14" rx="7" fill="#fff" stroke="#4527a0" stroke-width="3"/><rect x="39" y="25" width="16" height="14" rx="7" fill="#fff" stroke="#4527a0" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#ffeb3b" stroke="#f57f17" stroke-width="2"/>',
+ '<path d="M8 18H24Q38 18 38 32Q38 46 24 46H8" fill="#fff" stroke="#283593" stroke-width="3"/><circle cx="22" cy="27" r="3" fill="#283593"/><circle cx="28" cy="35" r="3" fill="#283593"/><circle cx="20" cy="38" r="3" fill="#283593"/><path d="M48 16V48" stroke="#283593" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="26" r="1.8" fill="#283593"/><circle cx="43" cy="34" r="1.8" fill="#283593"/>',
+ '<path d="M6 32H58" stroke="#1565c0" stroke-width="3"/><ellipse cx="32" cy="32" rx="16" ry="10" fill="#fff" stroke="#1565c0" stroke-width="3"/><path d="M20 32Q32 22 44 32Q32 42 22 32" fill="none" stroke="#1565c0" stroke-width="2"/><circle cx="32" cy="20" r="4" fill="#1565c0"/>',
+ '<circle cx="32" cy="32" r="8" fill="#fff" stroke="#0277bd" stroke-width="3"/><path d="M26 27 15 16M38 27 49 16M26 37 15 48M38 37 49 48" stroke="#0277bd" stroke-width="3"/><rect x="8" y="10" width="12" height="7" rx="3.5" fill="#fff" stroke="#0277bd" stroke-width="2.5" transform="rotate(45 14 13)"/><rect x="44" y="10" width="12" height="7" rx="3.5" fill="#fff" stroke="#0277bd" stroke-width="2.5" transform="rotate(-45 50 13)"/><rect x="8" y="47" width="12" height="7" rx="3.5" fill="#fff" stroke="#0277bd" stroke-width="2.5" transform="rotate(-45 14 50)"/><rect x="44" y="47" width="12" height="7" rx="3.5" fill="#fff" stroke="#0277bd" stroke-width="2.5" transform="rotate(45 50 50)"/>',
+ '<path d="M32 8 36 24 52 14 41 28 58 32 41 36 52 50 36 40 32 56 28 40 12 50 23 36 6 32 23 28 12 14 28 24Z" fill="#fff" stroke="#00796b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="#00796b"/>',
+ '<circle cx="32" cy="48" r="7" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M32 41V30M32 30 20 20M32 30 44 20M32 30V16M20 20 12 12M20 20 14 24M44 20 52 12M44 20 50 24M32 16 26 8M32 16 38 8M20 20 22 10M44 20 42 10" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M32 55V60" stroke="#2e7d32" stroke-width="3"/>',
+ '<path d="M32 22 44 46H20Z" fill="#fff" stroke="#f57f17" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.5" fill="#f57f17"/><path d="M32 22V8M32 12 26 6M32 12 38 6M20 46 12 52M44 46 52 52M32 46V58" stroke="#f57f17" stroke-width="2.8" stroke-linecap="round"/>',
+ '<path d="M30 18 46 50H14Z" fill="#fff" stroke="#e65100" stroke-width="3.5" stroke-linejoin="round"/><path d="M33 26 27 37H32L29 46 38 33H33L36 26Z" fill="#ffca28" stroke="#e65100" stroke-width="1.5"/><path d="M30 18V6M14 50 6 56M46 50 54 56" stroke="#e65100" stroke-width="3" stroke-linecap="round"/>',
+ '<ellipse cx="24" cy="32" rx="11" ry="15" fill="#fff" stroke="#c62828" stroke-width="3"/><ellipse cx="40" cy="32" rx="11" ry="15" fill="#fff" stroke="#c62828" stroke-width="3"/><path d="M24 22V42M40 22V42" stroke="#c62828" stroke-width="2" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="3" fill="#c62828"/>',
+ '<path d="M12 10 30 34 34 34 52 10" fill="none" stroke="#ad1457" stroke-width="4" stroke-linecap="round"/><path d="M18 10 31 30M46 10 33 30" stroke="#f48fb1" stroke-width="3" stroke-linecap="round"/><path d="M32 34V56" stroke="#ad1457" stroke-width="5" stroke-linecap="round"/><rect x="6" y="24" width="10" height="20" rx="5" fill="#fff" stroke="#ad1457" stroke-width="2.5"/><rect x="48" y="24" width="10" height="20" rx="5" fill="#fff" stroke="#ad1457" stroke-width="2.5"/>',
+ '<rect x="10" y="26" width="44" height="12" rx="6" fill="#ef5350" stroke="#b71c1c" stroke-width="2.5"/><circle cx="20" cy="32" r="2" fill="#fff"/><circle cx="32" cy="32" r="2" fill="#fff"/><circle cx="44" cy="32" r="2" fill="#fff"/><path d="M14 26Q16 14 24 12M50 26Q48 14 40 12M32 26V14" stroke="#6a1b9a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="12" r="4" fill="#ce93d8"/><circle cx="40" cy="12" r="4" fill="#ce93d8"/><circle cx="32" cy="12" r="4" fill="#ce93d8"/><path d="M20 38V48M44 38V48" stroke="#6a1b9a" stroke-width="3" stroke-linecap="round"/>',
+ '<path d="M14 40Q8 30 16 22Q18 12 30 14Q36 8 44 14Q56 16 52 28Q58 38 48 44Q42 52 32 48Q20 52 14 40Z" fill="#f8bbd0" stroke="#880e4f" stroke-width="3"/><path d="M24 24Q30 30 24 38M34 20Q40 28 36 40M44 26Q40 32 46 38" stroke="#880e4f" stroke-width="2" fill="none"/><path d="M18 14 22 4 28 11 32 2 36 11 42 4 46 14Z" fill="#ffd54f" stroke="#e65100" stroke-width="2" stroke-linejoin="round"/>',
+ '<path d="M22 46Q10 36 14 22Q20 10 34 12Q46 14 46 24" fill="none" stroke="#1565c0" stroke-width="7" stroke-linecap="round"/><ellipse cx="36" cy="36" rx="10" ry="8" fill="#fff" stroke="#1565c0" stroke-width="3"/><ellipse cx="33" cy="36" rx="4" ry="5" fill="#90caf9"/>',
+ '<path d="M8 34Q8 14 32 14Q56 14 56 34Q56 50 32 50Q8 50 8 34Z" fill="#fff" stroke="#1b5e20" stroke-width="3"/><path d="M12 30Q32 22 52 30M11 38Q32 30 53 38M14 45Q32 38 50 45" stroke="#81c784" stroke-width="2.5" fill="none"/><path d="M32 50V36M32 40 24 32M32 40 40 32M32 36 28 26M32 36 36 26" stroke="#1b5e20" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+ '<path d="M36 10Q48 12 46 22Q44 30 36 30Q44 34 42 44Q40 54 30 54Q22 54 24 46Q26 40 32 42" fill="none" stroke="#e65100" stroke-width="5" stroke-linecap="round"/><path d="M36 10Q28 8 24 14L18 16" stroke="#e65100" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="38" cy="17" r="2.5" fill="#e65100"/><path d="M46 26 52 24M44 36 50 38" stroke="#ffb74d" stroke-width="3" stroke-linecap="round"/>',
+ '<path d="M46 46Q56 34 50 22Q42 8 26 12Q10 18 12 34Q14 46 26 50" fill="none" stroke="#ad1457" stroke-width="6" stroke-linecap="round"/><path d="M32 42 22 32Q18 26 24 23Q29 21 32 27Q35 21 40 23Q46 26 42 32Z" fill="#f06292" stroke="#ad1457" stroke-width="2"/><circle cx="26" cy="50" r="4" fill="#ad1457"/>',
+ '<path d="M30 14Q14 12 10 26Q6 40 16 48Q24 54 30 48Z" fill="#fff" stroke="#283593" stroke-width="3"/><path d="M34 14Q50 12 54 26Q58 40 48 48Q40 54 34 48Z" fill="#fff" stroke="#283593" stroke-width="3"/><path d="M16 32Q32 20 48 32" stroke="#7986cb" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 31Q32 24 44 31" stroke="#fff" stroke-width="1.5" fill="none" stroke-dasharray="2 3"/>',
+ '<path d="M20 46Q8 42 10 30Q12 18 26 14Q40 10 50 20Q58 30 52 40Q48 48 38 48H28" fill="#fff" stroke="#00838f" stroke-width="3"/><path d="M26 22Q32 26 28 32M40 18Q38 26 44 30M34 36Q40 38 42 44" stroke="#4dd0e1" stroke-width="2" fill="none"/><circle cx="16" cy="18" r="7" fill="#ffee58" stroke="#f9a825" stroke-width="2"/><path d="M14 26H18M8 12 5 9M16 8V4M24 12 27 9" stroke="#f9a825" stroke-width="2" stroke-linecap="round"/>',
+ '<path d="M14 20 32 12 50 22 46 44 26 50 12 38Z M14 20 46 44M32 12 26 50M50 22 12 38M12 38 32 32 50 22M32 12 32 32" stroke="#7e57c2" stroke-width="2" fill="none"/><g fill="#fff" stroke="#4527a0" stroke-width="2.5"><circle cx="14" cy="20" r="4"/><circle cx="32" cy="12" r="4"/><circle cx="50" cy="22" r="4"/><circle cx="46" cy="44" r="4"/><circle cx="26" cy="50" r="4"/><circle cx="12" cy="38" r="4"/><circle cx="32" cy="32" r="5"/></g>',
+ '<circle cx="32" cy="34" r="8" fill="#fff" stroke="#2e7d32" stroke-width="3"/><path d="M32 26V14M32 18 24 10M32 18 40 10M24 34H12M40 34H52M46 34 52 26M18 34 12 42M32 42V54M32 50 26 56" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M40 10 46 6M52 26 58 24M12 42 8 48" stroke="#a5d6a7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 3"/><path d="M50 50 52 46 54 50 58 52 54 54 52 58 50 54 46 52Z" fill="#ffd54f"/>',
+ '<path d="M14 44Q8 30 16 16M50 44Q56 30 48 16" stroke="#ffd54f" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#ffd54f"><ellipse cx="12" cy="36" rx="3" ry="5" transform="rotate(-30 12 36)"/><ellipse cx="12" cy="26" rx="3" ry="5" transform="rotate(-10 12 26)"/><ellipse cx="52" cy="36" rx="3" ry="5" transform="rotate(30 52 36)"/><ellipse cx="52" cy="26" rx="3" ry="5" transform="rotate(10 52 26)"/></g><path d="M32 12 36 22 47 22 38 29 41 40 32 33 23 40 26 29 17 22 28 22Z" fill="#ffd54f" stroke="#fff8e1" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 47H42" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/><text x="32" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#fff8e1" font-family="sans-serif">214</text>',
+];
+function lvIcon(i,size){const [a,b]=LVBG[i]||LVBG[0];const id="lg"+i+"_"+Math.random().toString(36).slice(2,7);
+  return '<svg viewBox="0 0 64 64" width="'+size+'" height="'+size+'" role="img" aria-label="ไอคอน Level '+i+'"><defs><radialGradient id="'+id+'" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#'+id+')"/><circle cx="32" cy="32" r="29.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>'+(LVART[i]||LVART[0])+'</svg>'}
+
+function render(keep){const y=keep?window.scrollY:null;
+  setPressed(["mPractice","mKey"],st.mode==="key"?"mKey":"mPractice");
+  setPressed(["fAll","fTodo","fWrong"],st.filter==="wrong"?"fWrong":st.filter==="todo"?"fTodo":"fAll");
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.id===st.set&&!st.q&&!st.view)));
+  $("shuffle").textContent=st.shuffle?"เรียงตามเลขข้อ":"สุ่มลำดับ";
+  const list=$("list");list.innerHTML="";const note=$("note");note.innerHTML="";
+  let rows=[];
+  $("redo").parentNode.hidden=false;
+  if(st.view==="home"&&!st.q){$("title").textContent="ภาพรวมความคืบหน้า";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";homePage(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
+  if(st.view==="badges"&&!st.q){$("title").textContent="สมุดเหรียญรางวัล";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";badgePage(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
+  if(st.view==="ack"&&!st.q){$("title").textContent="เครดิต · เอกสารต้นฉบับจากรุ่นพี่";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";ackPage(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
+  if(st.view==="cc"&&!st.q&&window.WEBX&&WEBX.cc){$("title").textContent="Clinical Correlation High Yield";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";WEBX.cc(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
+  if(st.view==="bm"&&!st.q){const L=allBm();rows=L.map(([sid,n])=>{const s=SETS[sid];const q=s&&s.qs.find(x=>x[0]==n);return q?[s,q]:null}).filter(Boolean);
+    $("title").textContent="🔖 ข้อที่บันทึกไว้ · "+rows.length+" ข้อ";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";
+    const p=el("div","note");p.textContent="กดไอคอน 🔖 มุมขวาของแต่ละข้อ (ทุกชุด ทั้ง MCQ และ Lab) เพื่อเก็บไว้ดูที่นี่ · เรียงจากที่บันทึกล่าสุด · กดอีกครั้งเพื่อเอาออก · ซิงก์ไปพร้อมความคืบหน้า";note.appendChild(p);
+    if(!rows.length)list.appendChild(el("div","empty","ยังไม่มีข้อที่บันทึกไว้ · กดไอคอน 🔖 ที่มุมขวาของข้อที่อยากเก็บไว้ดู"));
+    const frag=document.createDocumentFragment();rows.forEach(([s,q])=>frag.appendChild(card(s,q,true)));list.appendChild(frag);
+    xp();[...new Set(rows.map(([s])=>s.id))].slice(0,6).forEach(need);if(keep&&y!=null)window.scrollTo(0,y);return}
+  if(st.view==="retry"&&st.retry&&!st.q){
+    rows=st.retry.map(([sid,n])=>{const s=SETS[sid];const q=s&&s.qs.find(x=>x[0]==n);return q?[s,q]:null}).filter(Boolean);
+    const RD=st.rdone||{};const done=rows.filter(([s,q])=>RD[s.id+":"+q[0]]).length,ok=rows.filter(([s,q])=>RD[s.id+":"+q[0]]===q[3]).length;
+    $("title").textContent=st.rlabel?"Topic: "+st.rlabel+" · "+rows.length+" ข้อ":"ทำข้อที่เคยผิดใหม่ · "+rows.length+" ข้อ (ตอบถูกแล้วก็ยังอยู่ จนกว่าจะกด “จำได้แล้ว”)";$("reset").hidden=true;$("shuffle").hidden=true;
+    const p=el("div","note");p.textContent=done?"แก้ถูกแล้ว "+ok+" จาก "+done+" ข้อที่ทำ · ข้อที่ยังผิดจะกลับมาในรอบหน้า":"ข้อที่เคยตอบผิด สุ่มลำดับใหม่ ตอบอีกครั้งได้เลย · ตอบถูกได้ XP เพิ่ม";note.appendChild(p);
+    const frag=document.createDocumentFragment();rows.forEach(([s,q])=>frag.appendChild(card(s,q,true)));list.appendChild(frag);
+    if(!rows.length)list.appendChild(el("div","empty","ไม่มีข้อที่ตอบผิดค้างอยู่ เก่งมาก"));
+    $("scard").hidden=true;$("score").textContent="";xp();[...new Set(rows.map(([s])=>s.id))].slice(0,4).forEach(need);if(keep&&y!=null)window.scrollTo(0,y);return}
+  if(st.q){
+    const k=st.q.toLowerCase();
+    sets.filter(inEra).forEach(s=>s.qs.forEach(q=>{
+      const hay=(s.k==="mcq"?[q[1],q[2].join(" "),q[4],q[5],q[6],q[7]]:[q[1].join(" "),q[2].join(" ")]).join(" ").toLowerCase();
+      if(hay.includes(k))rows.push([s,q]);
+    }));
+    $("title").textContent="ผลค้นหา “"+st.q+"” · "+rows.length+" ข้อ";
+    $("reset").hidden=true;$("shuffle").hidden=true;
+  }else{
+    const s=SETS[st.set];
+    if(s.k==="info"){$("title").textContent=s.name;$("reset").hidden=true;$("shuffle").hidden=true;note.innerHTML=s.note;
+      if(s.sz){$("score").textContent="";const LF=note.querySelectorAll(".lsf[data-k]");
+        if(LF.length){if(!(window.__IMG&&window.__IMG[s.id]))need(s.id);else LF.forEach(f=>{(imgsFor(s,f.dataset.k)||[]).forEach(u=>{const im=document.createElement("img");im.src=u;im.alt=f.textContent;im.loading="lazy";f.insertBefore(im,f.firstChild)});f.onclick=()=>f.classList.toggle("big")})}
+        const TB=note.querySelectorAll(".lst-tab");if(TB.length){let cur="";try{cur=localStorage.getItem("ns_lsttab")||""}catch(e){}
+          const show=id=>{TB.forEach(b=>{const on=b.dataset.t===id;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});note.querySelectorAll(".lst-pane").forEach(p=>p.hidden=p.dataset.t!==id);try{localStorage.setItem("ns_lsttab",id)}catch(e){}};
+          TB.forEach(b=>b.onclick=()=>show(b.dataset.t));show([...TB].some(b=>b.dataset.t===cur)?cur:TB[0].dataset.t)}
+        if(st.q)return;return}
+      const g=el("div","ana");g.appendChild(el("h3",null,"ข้อสอบคาดการณ์ราย lecture"));const ul=el("ul");
+      sets.filter(x=>x.pred&&x.k==="mcq").forEach(x=>{let ok=0,done=0;x.qs.forEach(q=>{const a=ans(x.id)[q[0]];if(a){done++;if(a===q[3])ok++}});
+        const li=el("li");const a=el("a",null,x.name);a.href="#"+x.id;a.style.color="var(--lfb)";li.appendChild(a);li.append(" · "+x.qs.length+" ข้อ"+(done?" · ทำแล้ว "+done+" ถูก "+ok:""));ul.appendChild(li)});
+      g.appendChild(ul);note.appendChild(g);score();return}
+    $("title").textContent=s.name+" · "+s.qs.length+(s.k==="lab"?" station":" ข้อ");
+    $("reset").hidden=false;$("shuffle").hidden=false;
+    if(s.pred){const det=el("details","anaw");det.appendChild(el("summary",null,"บทวิเคราะห์แนวข้อสอบของ lecture นี้"));const w=el("div");w.innerHTML=s.note;det.appendChild(w);note.appendChild(det)}
+    else if(s.k==="lab"){
+      const p=el("div","note");p.textContent=s.id.startsWith("im_")?"Imaging lab: station ละไม่เกิน 5 ข้อ · ตอบเฉพาะกล่องสีเหลืองที่มีเลข (กล่องเทาคือป้ายของข้ออื่น) · ตอบในใจแล้วกด “ดูเฉลย” · แตะรูปเพื่อขยาย · ภาพจากสไลด์ อ.Permphan Dharmasaroja (mrimaster.com)":s.id==="ml2"?"Mock lab set 2 ไม่มีเฉลยในต้นฉบับ ใช้ฝึกระบุโครงสร้างจากรูปอย่างเดียว · แตะรูปเพื่อขยาย":"กด “ดูเฉลย” ทีละ station หรือเปิดเฉลยทั้งหมดได้เลย · แตะรูปเพื่อขยาย";note.appendChild(p);
+    }else{
+      const miss=s.qs.filter(q=>q[8]&&!(imgsFor(s,q[0])||[]).length).length;
+      if(miss&&window.__IMG&&window.__IMG[s.id]||miss&&!IMGSETS.includes(s.id)){const p=el("div","note");p.textContent="มี "+miss+" ข้อที่อ้างถึงรูปแต่ไม่พบรูปในไฟล์ PDF ต้นฉบับ (ป้ายสีเหลือง) กดป้ายเพื่อเปิด Google Doc";note.appendChild(p)}
+    }
+    rows=s.qs.map(q=>[s,q]);
+    if(st.shuffle){const r=rng(st.seed);rows=rows.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+  }
+  if(st.filter==="wrong")rows=rows.filter(([s,q])=>everWrong(s,q));
+  if(st.filter==="todo")rows=rows.filter(([s,q])=>!isDone(s,q));
+  const shown=rows.slice(0,st.q?300:rows.length);
+  if(!shown.length){list.appendChild(el("div","empty",st.filter==="wrong"?"ยังไม่มีข้อที่ตอบผิดในชุดนี้":st.filter==="todo"?"ทำครบทุกข้อแล้ว":"ไม่พบข้อที่ตรงกับคำค้น"))}
+  const frag=document.createDocumentFragment();shown.forEach(([s,q])=>frag.appendChild(card(s,q,!!st.q)));list.appendChild(frag);
+  score();xp();
+  if(st.q){[...new Set(shown.map(([s])=>s.id))].slice(0,4).forEach(need)}else need(st.set);
+  if(keep&&y!=null)window.scrollTo(0,y);
+}
+
+function fromHash(){const h=location.hash.slice(1);if(SETS[h]&&!inEra(SETS[h]))setEra(SETS[h].blk,true);st.view=h==="ack"?"ack":h==="badges"?"badges":h==="bm"?"bm":(h==="home"||!h)?"home":null;if(SETS[h]){st.set=h;st.shuffle=false}
+  if(st.q){st.q="";$("q").value=""}
+  render();window.scrollTo(0,0);
+  const c=document.querySelector('.chip[data-id="'+st.set+'"]');if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest",inline:"center"});
+}
+window.addEventListener("hashchange",fromHash);
+const h0=location.hash.slice(1);if(SETS[h0])st.set=h0;st.view=h0==="bm"?"bm":"home";if(h0&&h0!=="home"&&st.view!=="bm"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+render();
+try{petInit();checkBadges(SEEN==null);meBadge();}catch(e){console.error("funinit",e)}
+
+window.__raid=()=>({SETS,LET,questState,bkEncode,bkDecode,bkPanel});
+(function(){const b=$("snd");if(!b)return;const set=()=>{b.textContent=FUN.sound?"🔊":"🔇";b.title=FUN.sound?"ปิดเสียง":"เปิดเสียง"};set();b.onclick=e=>{e.stopPropagation();FUN.sound=!FUN.sound;try{localStorage.setItem("lubdub-sound",FUN.sound?"on":"off")}catch(_){}set()}})();
+
+})();
+
+</script>

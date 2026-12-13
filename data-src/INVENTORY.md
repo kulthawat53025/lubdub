@@ -42,3 +42,6 @@ PDFs in pdf/ (cvs key2021, RA55 pharm/physio/anat keys; renal key RA56; respi ke
 Neuro II extra: RAID309 Mock RA57 detailed key PDF 1WdqhF1D58avdqpwdEFYAoMkxNvZ0k9Cz (>10MB), SCID312 folder 1O3b0kPwwWvm7LW3acSV8Zv2okKX_tYpv. RA59/RA60 RAID309 exams not found yet (ask user).
 Site: /home/claude/lubdub = copy of neurosob (no images). Plan: ERA→block (cvs/renal/neuro2/respi), sets field b, IMGSETS data-driven, rename raid214 keys/branding, lb table separate.
 NEXT: write parser raw→sets per block; adapt body.html; build; push when repo exists.
+
+## STATUS (13 Dec 2026, later)
+CVS built and on the site (tools/build_cvs.py, 12 sets, 772 items; see CLAUDE.md). CVS 2021 merged into RA56 (same exam). Next: Renal → Neuro II → Respi.

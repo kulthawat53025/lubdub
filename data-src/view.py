@@ -1,5 +1,5 @@
 import json,sys,re
-R=json.load(open('raw/lubdub_raw1.json'))
+R=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'raw','lubdub_raw1.json')))
 def lv(l):
     m=re.search(r'-(\d+)$',l or '');return int(m.group(1)) if m else -1
 def txt(e):
