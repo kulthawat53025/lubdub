@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qp, secs, mock, cvs2021, cvs_ra60_exam
 
 ROOT = qp.ROOT
-LET = 'ABCDEF'
+LET = 'ABCDEFGHIJ'
 UNC = 'เฉลยโดยผู้ทำเว็บ ยังไม่ยืนยัน'
 
 
@@ -329,6 +329,25 @@ def build():
             qs = [q for q in qs if q['at'] not in (963,)]
             qs.insert(qs.index(q158) + 1, new)
         add_qp(S[sid], lab, qs, 'H', lambda q, sn=secname: sn, saq)
+
+    # Guyton & Hall Physiology Review 3e (RA59 Drive folder "Textbook"); keys + explanations from the book
+    import guyton
+    gimgs = []; qp.DOC['GUYTON'] = {'imgs': gimgs}
+    def gi(u):
+        if u not in gimgs: gimgs.append(u)
+        return gimgs.index(u)
+    for sid, name, short, unit, qpg, apg in (('lb_cvs_gy3', 'Guyton Physiology Review · Unit III The Heart', 'Guyton: Heart', 'The Heart', range(2, 11), range(12, 19)),
+                                             ('lb_cvs_gy4', 'Guyton Physiology Review · Unit IV The Circulation', 'Guyton: Circulation', 'The Circulation', range(20, 35), range(36, 49))):
+        s = mk(sid, name, short, 'textbook', 'mcq', 'tb')
+        A = guyton.answers(apg)
+        for q in guyton.questions(qpg):
+            g = q['grp']
+            shared = guyton.fix(g['txt']) if g else ''
+            imgs = [gi(u) for u in (g['img'] if g else [])] + [gi(u) for u in q['img']]
+            opts = [re.sub(r'\s*(The Circulation|The Heart)$', '', guyton.fix(c[1])) for c in q['ch']]
+            k, ex = A[q['n']]
+            ex = re.sub(r'\s*TMP13 pp?\. ?[\d\-–, ]+$', '', guyton.fix(ex))
+            s.add(guyton.fix(q['stem']), opts, k, ex, unit, shared, imgs, 'GUYTON')
     return S
 
 
@@ -346,11 +365,18 @@ def dedupe(S, order):
         for q in s.qs:
             sig = norm(q[1])[:90] + '|' + '|'.join(sorted(norm(o)[:25] for o in q[2]))
             sig2 = norm(q[1])[:120]
-            prev = seen.get(sig) or (seen.get(sig2) if len(sig2) > 60 else None)
+            ch = {norm(o)[:25] for o in q[2]}
+            prev = seen.get(sig)
+            if not prev and len(sig2) > 60 and sig2 in seen:
+                # same stem start: only a duplicate if the choices mostly match too
+                # (Guyton repeats long vignettes with different numbers/choices)
+                p2 = seen[sig2]
+                if not ch or not p2[2] or len(ch & p2[2]) >= 0.6 * max(len(ch), len(p2[2])):
+                    prev = p2
             if prev and (prev[0] == sid or SRC.get(prev[0], prev[0]) != SRC.get(sid, sid)):
-                dropped.append((sid, q[0], prev, q[1][:60]))
+                dropped.append((sid, q[0], prev[:2], q[1][:60]))
                 continue
-            seen[sig] = (sid, q[0]); seen.setdefault(sig2, (sid, q[0]))
+            seen[sig] = (sid, q[0], ch); seen.setdefault(sig2, (sid, q[0], ch))
             keep.append(q)
         # renumber + remap images
         newimg = {}
@@ -363,7 +389,7 @@ def dedupe(S, order):
 
 
 ORDER = ['lb_cvs_ra56', 'lb_cvs_ra57', 'lb_cvs_ra58', 'lb_cvs_ra59', 'lb_cvs_ra60', 'lb_cvs_mock60',
-         'lb_cvs_fm1', 'lb_cvs_fm2', 'lb_cvs_tbl', 'lb_cvs_ex', 'lb_cvs_lab', 'lb_cvs_saq']
+         'lb_cvs_fm1', 'lb_cvs_fm2', 'lb_cvs_tbl', 'lb_cvs_ex', 'lb_cvs_lab', 'lb_cvs_saq', 'lb_cvs_gy3', 'lb_cvs_gy4']
 
 if __name__ == '__main__':
     S = build()

@@ -45,3 +45,4 @@ NEXT: write parser raw→sets per block; adapt body.html; build; push when repo 
 
 ## STATUS (13 Dec 2026, later)
 CVS built and on the site (tools/build_cvs.py, 12 sets, 772 items; see CLAUDE.md). CVS 2021 merged into RA56 (same exam). Next: Renal → Neuro II → Respi.
+Textbook folder 1-3oojrdYwwTYPDN9j6fqhrrsFXy79hVV (RA59 "4. รวมโจทย์ทุกอย่าง"): Guyton review CVS 3ed.pdf 1NmjruxIPtQaXh9Fy4kYXukEex1p7MdvQ -> lb_cvs_gy3 / lb_cvs_gy4.

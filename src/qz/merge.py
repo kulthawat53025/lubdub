@@ -8,7 +8,7 @@ for b in BLOCKS:
     p = os.path.join(D, b + '.json')
     if os.path.exists(p):
         DATA += json.load(open(p))
-G = {'past': 'Summative', 'mock': 'Mock', 'form': 'ระหว่างเรียน', 'tbl': 'ระหว่างเรียน', 'ex': 'ระหว่างเรียน', 'lab': 'Lab · SAQ', 'saq': 'Lab · SAQ'}
+G = {'past': 'Summative', 'mock': 'Mock', 'form': 'ระหว่างเรียน', 'tbl': 'ระหว่างเรียน', 'ex': 'ระหว่างเรียน', 'lab': 'Lab · SAQ', 'saq': 'Lab · SAQ', 'tb': 'Textbook'}
 IMG = os.path.join(H, '..', '..', 'site', 'img')
 for d in DATA:
     d['g'] = G.get(d.get('typ'), 'อื่น ๆ')

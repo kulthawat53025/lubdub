@@ -241,7 +241,7 @@ function eraUI(){const B=BLK(ERA);let g=null;[...setsBox.children].forEach(c=>{i
   document.querySelectorAll("#blks .blk").forEach(b=>{const on=b.dataset.blk===ERA;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});
   const S=sets.filter(inEra),mc=S.filter(x=>x.k==="mcq").reduce((a,x)=>a+x.qs.length,0),lb=S.filter(x=>x.k!=="mcq").reduce((a,x)=>a+x.qs.length,0);
   $("eyebrow").textContent="LubDub · "+B[2];$("h1t").textContent="คลังข้อสอบเก่า "+B[1];
-  $("lede2").textContent="ข้อสอบเก่า "+B[1]+" จากรุ่นพี่ "+S.filter(x=>x.typ==="past").map(x=>x.short).join(" · ")+" + Mock + Formative/TBL/Exercise/Lab รวม "+mc+" ข้อ"+(lb?" · บัตรคำถาม SAQ "+lb+" ข้อ":"")+" · สอบ "+B[4];
+  $("lede2").textContent="ข้อสอบเก่า "+B[1]+" จากรุ่นพี่ "+S.filter(x=>x.typ==="past").map(x=>x.short).join(" · ")+" + Mock + Formative/TBL/Exercise/Lab"+(S.some(x=>x.typ==="tb")?" + Textbook":"")+" รวม "+mc+" ข้อ"+(lb?" · บัตรคำถาม SAQ "+lb+" ข้อ":"")+" · สอบ "+B[4];
   $("q").placeholder="ค้นหาใน "+B[1]+" เช่น "+({cvs:"Brugada, PV loop, Kawasaki",renal:"GFR, nephrotic",neuro2:"Parkinson, aphasia",respi:"V/Q, asthma"}[ERA]||"");try{document.title="LubDub · "+B[1]}catch(e){}}
 eraUI();
 
@@ -458,7 +458,7 @@ function setStats(ids){return ids.map(([id,lab])=>{const x=SETS[id];if(!x)return
 const S2PRED=[["s2p_l19","L19"],["s2p_l20","L20"],["s2p_l21","L21"],["s2p_l22","L22"],["s2p_l23","L23"],["s2p_l25","L25"],["s2p_l26","L26"],["s2p_l27","L27"],["s2p_l28","L28"],["s2p_l29","L29"],["s2p_l34","L34"],["s2p_l35","L35"],["s2p_l36","L36"],["s2p_l37","L37"]];const S2LAB=[["s2ml61","Mock RA61"],["s2ml67","Mock 6–7"],["s2ms1","Mock 1"],["s2ms2","Mock 2"],["s2ms3","Mock 3"],["s2ms4","Mock 4"],["s2ms5","Mock 5"],["s2ms6","Mock 6"],["s2ms7","Mock 7"],["s2ms8","Mock 8"],["s2ms9","Mock 9"],["s2ms10","Mock 10"],["s2ms11","Mock 11"],["s2ms12","Mock 12"],["s2pt6","PT6"],["s2pt7","PT7"],["s2pt8","PT8"],["s2pt10","PT10"],["s2lb6","Lab 6"],["s2lb7","Lab 7"],["s2lb8","Lab 8"],["s2lb9","Lab 9"],["s2lb10","Lab 10"],["s2lb11","Lab 11"]];
 function statsFor(kind){const S=sets.filter(inEra);if(kind==="co")return setStats(S.filter(x=>x.typ==="past"||x.typ==="mock").map(x=>[x.id,x.short]));if(kind==="typ")return setStats(S.filter(x=>x.typ!=="past"&&x.typ!=="mock").map(x=>[x.id,x.short]));return []}
 const HSEL={};const HKINDS=[["pred","คาดการณ์ราย lecture","แต่ละชิ้นคือ 1 lecture ขนาดตามจำนวนข้อคาดการณ์"],["past","ข้อสอบเก่าแต่ละรุ่น","แต่ละชิ้นคือข้อสอบเก่า 1 รุ่น ขนาดตามจำนวนข้อ"],["lab","Lab / spotter","แต่ละชิ้นคือ lab/spotter 1 ชุด ขนาดตามจำนวน station"]];
-const HKINDS2=[["co","ข้อสอบเก่าแต่ละรุ่น","แต่ละชิ้นคือข้อสอบ 1 รุ่น (Summative / Mock) ขนาดตามจำนวนข้อ"],["typ","แยกตามประเภทชุด","Formative · TBL · Exercise · Lab · SAQ"]];
+const HKINDS2=[["co","ข้อสอบเก่าแต่ละรุ่น","แต่ละชิ้นคือข้อสอบ 1 รุ่น (Summative / Mock) ขนาดตามจำนวนข้อ"],["typ","แยกตามประเภทชุด","Formative · TBL · Exercise · Lab · SAQ · Textbook"]];
 function homePage(list){const box=el("div","home");const s1=false;const HK=HKINDS2;$("title").textContent="ภาพรวมความคืบหน้า "+BLK(ERA)[1];
   const all=HK.map(([k])=>statsFor(k));const T=all.flat().reduce((a,x)=>a+x.total,0),D=all.flat().reduce((a,x)=>a+x.done,0);
   const sc=$("score");sc.textContent="";const hc=el("span","home-count");hc.append("ทำไปแล้ว ");hc.appendChild(el("b",null,D+" / "+T));hc.append(" ข้อ");sc.appendChild(hc);
