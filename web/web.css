@@ -298,3 +298,10 @@ img.ns-av.ns-ph{width:30px;height:30px;border-radius:50%}
 .tag.unc{background:#fff3cd;color:#7a5600;border:1px solid #f0d58a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.unc{background:#3d3215;color:#ffd77a;border-color:#6b5520}}
 :root[data-theme="dark"] .tag.unc{background:#3d3215;color:#ffd77a;border-color:#6b5520}
+.ns-mechip{display:flex;align-items:center;gap:8px;font:inherit;cursor:pointer;color:var(--fg)}
+.ns-mechip-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--lfb-soft);font-size:18px}
+#ns-mechip::after{content:none}
+.ns-topbar .ns-mechip{flex:0 0 auto;margin-left:auto}
+@media (max-width:560px){.ns-topbar .ns-mechip{padding:3px 10px 3px 3px}.ns-topbar .ns-mechip .ns-mechip-ic{width:32px;height:32px}.ns-topbar .ns-mechip b{font-size:13px}}
+.ns-mc-short{display:none}
+@media (max-width:560px){.ns-mechip .ns-mc-full{display:none}.ns-mechip .ns-mc-short{display:inline}}

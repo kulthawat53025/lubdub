@@ -6,7 +6,7 @@
   <div class="xpbar" id="xpbar">
     <div class="xp-lv"><span class="xp-ic" id="xpIc"></span><span class="xp-pill">Lv <b id="xpLv">0</b></span></div>
     <div class="xp-mid"><div class="xp-title"><b id="xpName">–</b> <span id="xpPts"></span><button type="button" class="snd" id="snd" aria-label="เปิดปิดเสียง">🔊</button></div><div class="xp-track"><i id="xpFill"></i></div><div class="xp-sub" id="xpSub"></div></div>
-    <div class="xp-acts"><a class="btn xp-btn" href="#home">หน้าแรก</a><button type="button" class="btn xp-btn" id="retryAll">ทำข้อที่เคยผิดใหม่</button><a class="btn xp-btn bm-top" href="#bm">🔖 ข้อที่บันทึก <b id="bmN"></b></a><a class="btn xp-btn" href="#badges">เหรียญ 🏅</a><a class="btn xp-btn" href="#ack">เครดิต ♥</a></div>
+    <div class="xp-acts"><a class="btn xp-btn" href="#home">หน้าแรก</a><button type="button" class="btn xp-btn" id="retryAll">ทำข้อที่เคยผิดใหม่</button><a class="btn xp-btn bm-top" href="#bm">🔖 ข้อที่บันทึก <b id="bmN"></b></a><a class="btn xp-btn" href="#badges">เหรียญ 🏅</a></div>
   </div>
   <p class="lede" id="lede2"></p>
 
@@ -445,13 +445,6 @@ function face(m){const c=document.createElement("canvas");c.width=16;c.height=16
     r(11,11,5,5,"#e76f51");r(12,7,3,4,sk);r(12,6,3,1,HAIR[0]);r(12,8,1,1,ey);r(14,8,1,1,ey);
     r(4,10,8,6,m.c);r(5,4,6,6,sk);r(5,3,6,2,HAIR[m.h]);r(6,6,1,1,ey);r(9,6,1,1,ey);r(7,8,2,1,"#c0392b");r(7,10,2,1,"#ffffff");return c}
   r(0,0,16,16,"#2c3050");r(4,9,8,7,m.c);r(5,3,6,6,"#f0c9a0");r(5,2,6,2,HAIR[m.h]);if(m.s==="long"){r(4,3,1,6,HAIR[m.h]);r(11,3,1,6,HAIR[m.h])}if(m.s==="bun")r(7,0,2,2,HAIR[m.h]);r(6,5,1,1,"#1d2033");r(9,5,1,1,"#1d2033");if(m.ceo){r(7,9,2,1,"#ffffff");r(7,10,2,4,"#c0392b");r(4,9,1,7,"#2c3e66");r(11,9,1,7,"#2c3e66")}return c}
-function ackPage(list){const box=el("div","ack");
-  box.appendChild(el("p","ack-intro","ขอบคุณรุ่นพี่ทุกรุ่นที่รวบรวมข้อสอบ เฉลย และคำอธิบายไว้ให้ LubDub แค่จัดให้อยู่ในที่เดียวและทำให้กดทำได้"));
-  const C={cvs:[["KEY PAST PAPER RA56–58","RA58 Academics · RA57 Vichakarn · RA56 Academics (เฉลยตัวหนา)"],["Summative RA59 + KEY question bank","RA59 Academic (Formative, TBL, Exercise, Lab pre/post-test)"],["Summative RA60 (ข้อที่จำมา) + MOCK EXAM","RA60 Academic Team"],["Summative 2021 (RA56) + ไฟล์เฉลยสีแดง","RA56 (คำอธิบายรวมไว้ในชุด RA56)"]]};
-  const B=BLK(ERA),L=C[ERA]||[];box.appendChild(el("h3",null,B[1]+" · "+B[2]));
-  const grid=el("div","ack-grid");L.forEach(([n,r])=>{const card=el("div","ack-card");const t=el("div");t.appendChild(el("b",null,n));t.appendChild(el("span","ack-role",r));card.appendChild(t);grid.appendChild(card)});box.appendChild(grid);
-  box.appendChild(el("p","ack-foot","ข้อที่ไม่มีเฉลยในเอกสารรุ่นพี่ (หรือเฉลยสองไฟล์ไม่ตรงกัน) ผู้ทำเว็บเฉลยเองพร้อมคำอธิบาย และติดป้าย “เฉลยโดยผู้ทำเว็บ ยังไม่ยืนยัน”"));
-  const back=el("a","btn","กลับไปทำข้อสอบ");back.href="#"+st.set;box.appendChild(back);list.appendChild(box)}
 
 /* ---- Home: progress pie ---- */
 const SVGNS="http://www.w3.org/2000/svg";
@@ -751,7 +744,6 @@ function render(keep){const y=keep?window.scrollY:null;
   $("redo").parentNode.hidden=false;
   if(st.view==="home"&&!st.q){$("title").textContent="ภาพรวมความคืบหน้า";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";homePage(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
   if(st.view==="badges"&&!st.q){$("title").textContent="สมุดเหรียญรางวัล";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";badgePage(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
-  if(st.view==="ack"&&!st.q){$("title").textContent="เครดิต · เอกสารต้นฉบับจากรุ่นพี่";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";ackPage(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
   if(st.view==="cc"&&!st.q&&window.WEBX&&WEBX.cc){$("title").textContent="Clinical Correlation High Yield";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";WEBX.cc(list);xp();if(keep&&y!=null)window.scrollTo(0,y);return}
   if(st.view==="bm"&&!st.q){const L=allBm();rows=L.map(([sid,n])=>{const s=SETS[sid];const q=s&&s.qs.find(x=>x[0]==n);return q?[s,q]:null}).filter(Boolean);
     $("title").textContent="🔖 ข้อที่บันทึกไว้ · "+rows.length+" ข้อ";$("reset").hidden=true;$("shuffle").hidden=true;$("scard").hidden=true;$("score").textContent="";
@@ -810,7 +802,7 @@ function render(keep){const y=keep?window.scrollY:null;
   if(keep&&y!=null)window.scrollTo(0,y);
 }
 
-function fromHash(){const h=location.hash.slice(1);if(SETS[h]&&!inEra(SETS[h]))setEra(SETS[h].blk,true);st.view=h==="ack"?"ack":h==="badges"?"badges":h==="bm"?"bm":(h==="home"||!h)?"home":null;if(SETS[h]){st.set=h;st.shuffle=false}
+function fromHash(){const h=location.hash.slice(1);if(SETS[h]&&!inEra(SETS[h]))setEra(SETS[h].blk,true);st.view=h==="badges"?"badges":h==="bm"?"bm":(h==="home"||!h)?"home":null;if(SETS[h]){st.set=h;st.shuffle=false}
   if(st.q){st.q="";$("q").value=""}
   render();window.scrollTo(0,0);
   const c=document.querySelector('.chip[data-id="'+st.set+'"]');if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest",inline:"center"});

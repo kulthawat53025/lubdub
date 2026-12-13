@@ -14,10 +14,10 @@ Live URL: https://lubdub.pages.dev (Cloudflare Pages project `lubdub`, build out
 
 ## Rules
 - Set ids start with `lb_` and are never renamed (progress is keyed by them).
-- Separation from the RAID214 site inside the shared D1: leaderboard table `lb_lubdub`, garden score `g=garden_lb`, garden doc id `game_lb`. Email hash / AES salts in `worker/api.js` must stay identical to neurosob (shared email recovery).
+- Separation from the RAID214 site inside the shared D1: leaderboard table `lb_lubdub` (the garden page and the credits page were removed on 13 Dec; the API still namespaces garden data as `garden_lb` / `game_lb` if it ever comes back). Email hash / AES salts in `worker/api.js` must stay identical to neurosob (shared email recovery).
 - No "sob" anywhere on the served site. localStorage keys use `lubdub-` (web layer keeps `ns_` keys; different origin so no clash).
 - Block selector (`BLOCKS` in body.html: key, name, course, exam date) drives the countdown (`lb-blk` event -> web.js) and which sets show. A block without data is shown disabled.
-- Removed RAID214-only features: lecture predictions, Lab stats, Clinical HY, clock messages.
+- Removed: lecture predictions, Lab stats, Clinical HY, clock messages, garden, credits page. Top-right shows the face + nickname badge (`#mebadge`); without a profile a "ตั้งโปรไฟล์ / ใส่รหัส" chip (`#ns-mechip`) opens onboarding (a RAID214 user code works).
 
 ## Sources (CVS)
 See `data-src/INVENTORY.md`. Tools: `tools/qp.py` (generic parser), `tools/secs.py` (RA59 KEY bank sections), `tools/mock.py` (RA60 MOCK; keys at end of file matched by section + order; L4 key from the handwritten image), `tools/cvs2021.py` (CVS 2021 = same exam as RA56; red keys from `data-src/pdf/cvs/key2021_rearranged.pdf`, merged into lb_cvs_ra56 as extra explanations; 7 disagreements in `DISPUTE`), `tools/cvs_ra60_exam.py` (RA60 recalled exam, choices completed and keyed by the site maker), `tools/build_cvs.py` (overrides `OV`, dedupe across files).
