@@ -246,7 +246,7 @@ async function handle(ctx, req, env, url, path, db) {
       try { const hit = await caches.default.match(ck); if (hit) { const body = await hit.text(); STATS_C = { t: now, body }; return new Response(body, { headers: STATS_H }); } } catch (e) {}
       let body;
       try {
-        const r = await db.prepare("SELECT s, q, c, n FROM picks").all();
+        const r = await db.prepare("SELECT s, q, c, n FROM picks WHERE s >= 'lb_' AND s < 'lb`'").all(); // LubDub sets only (picks is shared with the RAID214 site)
         const out = {};
         for (const x of r.results) ((out[x.s] ||= {})[x.q] ||= {})[x.c] = x.n;
         body = JSON.stringify(out);
